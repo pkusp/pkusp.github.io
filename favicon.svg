@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#1c2228"/>
+  <text x="32" y="42" text-anchor="middle" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="26" font-weight="700" fill="#ffffff">RS</text>
+  <rect x="14" y="48" width="36" height="3" fill="#5b9bd5"/>
+</svg>

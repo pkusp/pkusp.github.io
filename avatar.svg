@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-labelledby="avatar-title avatar-desc">
+  <title id="avatar-title">头像占位图</title>
+  <desc id="avatar-desc">这是默认的头像占位图，可以将 assets/js/content.js 中的 profile.avatar 替换为你自己的照片。</desc>
+  <rect width="400" height="400" fill="#e9ece9"/>
+  <g fill="#b9c3bc">
+    <circle cx="200" cy="150" r="56"/>
+    <path d="M76 400c0-86 55-138 124-138s124 52 124 138Z"/>
+  </g>
+</svg>

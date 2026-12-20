@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roc Shi · 个人主页</title>
+  <meta name="description" content="Roc Shi，人工智能方向研究者。这里记录我的研究方向、论文与技术笔记。">
+  <meta name="author" content="Roc Shi">
+  <meta name="theme-color" content="#fbfbf9">
+  <meta property="og:title" content="Roc Shi · 个人主页">
+  <meta property="og:description" content="Roc Shi，人工智能方向研究者。这里记录我的研究方向、论文与技术笔记。">
+  <meta property="og:type" content="profile">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body id="top" data-page="home">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" data-bind="profile.name">Roc Shi</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="index.html" aria-current="page">首页</a>
+        <a class="nav-link" href="articles.html">文章</a>
+        <a class="nav-link" href="about.html">关于</a>
+        <a class="nav-link" href="contact.html">联系</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="container">
+        <div class="intro-head">
+          <div class="intro-identity">
+            <h1 class="intro-name" id="intro-title" data-bind="profile.name">Roc Shi</h1>
+            <p class="intro-en" data-bind="profile.nameEn" hidden></p>
+            <p class="intro-role" data-bind="profile.role">人工智能方向研究者 · AI Researcher</p>
+            <p class="intro-affiliation" data-bind="profile.affiliation">PKU / Tencent · 中国 · 北京</p>
+          </div>
+          <figure class="intro-photo" hidden>
+            <img id="avatar-img" src="" width="400" height="400" alt="Roc Shi 的头像" data-bind-src="profile.avatar" data-bind-alt="profile.name">
+            <div class="portrait-fallback" aria-hidden="true">
+              <span data-bind-initial="profile.name">R</span>
+            </div>
+          </figure>
+        </div>
+
+        <p class="intro-bio" data-bind="profile.bio">我的研究兴趣集中在人工智能领域，关注如何让模型更可靠地理解、推理与行动。这里整理我的研究方向、论文与技术笔记。</p>
+
+        <ul class="link-row js-profile-links" id="profile-links" aria-label="联系方式与主页"></ul>
+
+        <section class="interests" id="interests" aria-labelledby="interests-title">
+          <h2 class="block-label" id="interests-title">研究方向 <span class="block-label-en">Research Interests</span></h2>
+          <ul class="interest-list" id="interest-list"></ul>
+        </section>
+
+        <p class="intro-now">
+          <span class="intro-now-label">Now</span>
+          <span data-bind="profile.currently">持续学习，专注人工智能方向的研究与工程实践。</span>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> <span data-bind="profile.name">Roc Shi</span> · <span data-bind="footer.tagline">保持好奇，持续记录。</span></p>
+    </div>
+  </footer>
+
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

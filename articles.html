@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文章 · Roc Shi</title>
+  <meta name="description" content="Roc Shi 的论文、技术笔记与随笔，支持 PDF 在线预览。">
+  <meta name="author" content="Roc Shi">
+  <meta name="theme-color" content="#fbfbf9">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body id="top" data-page="articles">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" data-bind="profile.name">Roc Shi</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link" href="articles.html" aria-current="page">文章</a>
+        <a class="nav-link" href="about.html">关于</a>
+        <a class="nav-link" href="contact.html">联系</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page" id="main" aria-labelledby="page-title">
+    <div class="container">
+      <header class="section-head">
+        <div class="section-heading-row">
+          <h1 class="section-title" id="page-title">
+            <span data-bind="writing.title">文章</span>
+            <span class="section-title-en" aria-hidden="true">Writing</span>
+          </h1>
+          <div class="filters" id="article-filters" role="group" aria-label="按分类筛选文章"></div>
+        </div>
+        <p class="section-intro" data-bind="writing.intro">论文、技术笔记与随笔。PDF 可在页面内直接预览。</p>
+        <p class="sr-only" id="article-count" aria-live="polite"></p>
+      </header>
+
+      <div class="article-list" id="article-list"></div>
+
+      <div class="article-empty" id="article-empty" hidden>
+        <p data-empty-text>文章正在路上，敬请期待。</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> <span data-bind="profile.name">Roc Shi</span> · <span data-bind="footer.tagline">保持好奇，持续记录。</span></p>
+      <a class="back-top" href="#top">回到顶部</a>
+    </div>
+  </footer>
+
+  <!-- 文章预览弹窗 -->
+  <div class="modal" id="article-modal" hidden>
+    <div class="modal-backdrop" data-modal-close aria-hidden="true"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <header class="modal-header">
+        <div class="modal-heading">
+          <span class="modal-kicker" id="modal-kicker">文章预览</span>
+          <h2 class="modal-title" id="modal-title">文章标题</h2>
+        </div>
+        <div class="modal-actions">
+          <a class="modal-btn" id="modal-download" href="#" download>下载</a>
+          <a class="modal-btn" id="modal-open" href="#" target="_blank" rel="noopener noreferrer">新窗口</a>
+          <button class="modal-close" type="button" data-modal-close aria-label="关闭预览">&times;</button>
+        </div>
+      </header>
+      <div class="modal-body">
+        <iframe id="modal-frame" title="文章预览" src="about:blank"></iframe>
+      </div>
+      <p class="modal-note">如果预览没有加载，请点击右上角的“新窗口”打开。</p>
+    </div>
+  </div>
+
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

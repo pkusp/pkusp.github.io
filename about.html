@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>关于 · Roc Shi</title>
+  <meta name="description" content="关于 Roc Shi：人工智能方向的研究经历、研究方向与兴趣。">
+  <meta name="author" content="Roc Shi">
+  <meta name="theme-color" content="#fbfbf9">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body id="top" data-page="about">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" data-bind="profile.name">Roc Shi</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="index.html">首页</a>
+        <a class="nav-link" href="articles.html">文章</a>
+        <a class="nav-link" href="about.html" aria-current="page">关于</a>
+        <a class="nav-link" href="contact.html">联系</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page" id="main" aria-labelledby="page-title">
+    <div class="container">
+      <header class="section-head">
+        <h1 class="section-title" id="page-title">
+          <span data-bind="about.title">关于我</span>
+          <span class="section-title-en" aria-hidden="true">About</span>
+        </h1>
+      </header>
+
+      <div class="about-grid">
+        <div class="about-paragraphs" id="about-paragraphs">
+          <p>我相信好的表达来自清晰的思考，也相信大多数问题都可以通过“先写下来”找到线索。工作之外，我喜欢阅读、散步、整理笔记，偶尔折腾一些没什么用但很好玩的小东西。</p>
+          <p>这个网站没有复杂的排版系统，也不追逐热点。它只是一个安静的地方，用来存放我认真写过的东西。如果其中某句话刚好对你有用，那就再好不过了。</p>
+        </div>
+        <dl class="fact-list" id="about-facts"></dl>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> <span data-bind="profile.name">Roc Shi</span> · <span data-bind="footer.tagline">保持好奇，持续记录。</span></p>
+    </div>
+  </footer>
+
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

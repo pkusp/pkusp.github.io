@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Article · Roc Shi</title>
+  <meta name="description" content="Article reader.">
+  <meta name="author" content="Roc Shi">
+  <meta name="theme-color" content="#fbfbf9">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="article-page" data-page="article">
+  <a class="skip-link" href="#article-content">Skip to article content</a>
+
+  <header class="article-topbar">
+    <a class="brand" href="index.html" data-bind="profile.name">Roc Shi</a>
+    <a class="article-back-link" href="articles.html">&larr; Back to Articles</a>
+  </header>
+
+  <main class="article-shell" id="article-content" aria-labelledby="article-title">
+    <p class="article-eyebrow" id="article-eyebrow" hidden>
+      <span class="article-cat" id="article-category"></span>
+      <span aria-hidden="true">·</span>
+      <time id="article-date"></time>
+    </p>
+
+    <h1 class="article-hero-title" id="article-title">Loading...</h1>
+
+    <p class="article-meta-line" id="article-meta" hidden>
+      <span>By <span data-bind="profile.name">Roc Shi</span></span>
+      <span aria-hidden="true">·</span>
+      <span>Markdown</span>
+    </p>
+
+    <div class="article-prose" id="markdown-content">
+      <p>Loading article...</p>
+    </div>
+
+    <footer class="article-footer">
+      <span data-bind="profile.name">Roc Shi</span>
+      <a href="articles.html">&larr; Back to Articles</a>
+    </footer>
+  </main>
+
+  <script src="content/site.js"></script>
+  <script src="content/papers.js"></script>
+  <script src="content/open-source.js"></script>
+  <script src="content/notes.js"></script>
+  <script src="assets/js/markdown.js"></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Add a New Article to This Site · Roc Shi</title>
+  <meta name="description" content="Add a new note or paper to your personal site without touching any frontend code: drop in a file, add one entry to its content file, refresh the page.">
+  <meta name="author" content="Roc Shi">
+  <meta name="theme-color" content="#fbfbf9">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body class="article-page">
+  <a class="skip-link" href="#article-content">Skip to article content</a>
+
+  <header class="article-topbar">
+    <a class="brand" href="../../index.html">Roc Shi</a>
+    <a class="article-back-link" href="../../articles.html">&larr; Back to Articles</a>
+  </header>
+
+  <main class="article-shell" id="article-content">
+    <p class="article-eyebrow">
+      <span class="article-cat">Tutorial</span>
+      <span aria-hidden="true">·</span>
+      <time datetime="2026-12-18">2026.12.18</time>
+      <span aria-hidden="true">·</span>
+      <span>3 min read</span>
+    </p>
+
+    <h1 class="article-hero-title">How to Add a New Article to This Site</h1>
+
+    <p class="article-hero-lead">No frontend knowledge required, and no build tools. Content is split by type under <code>content/</code>: drop a file into the matching folder, add one entry to its JS file, and the homepage and articles page update automatically.</p>
+
+    <p class="article-meta-line">
+      <span>By Roc Shi</span>
+      <span aria-hidden="true">·</span>
+      <span>An example of an HTML-format article</span>
+    </p>
+
+    <div class="article-prose">
+      <p>All day-to-day content lives in <code>content/</code>. HTML handles structure, CSS handles styling, and each content file lists one kind of work:</p>
+      <ul>
+        <li><code>content/site.js</code>: profile, links, research interests, about / contact copy, footer;</li>
+        <li><code>content/papers.js</code>: papers (shown under Publications);</li>
+        <li><code>content/open-source.js</code>: repositories and open-source contributions (Open Source);</li>
+        <li><code>content/notes.js</code>: notes, essays, and other articles (Writing).</li>
+      </ul>
+
+      <h2><span class="step">01</span>Put the article file in the right folder</h2>
+      <p>For a Markdown note, copy <code>content/templates/note.md</code> to <code>content/files/notes/my-first-note.md</code> and write your content. Markdown supports headings, paragraphs, lists, quotes, code blocks, bold, italic, and links. Paper PDFs go into <code>content/files/papers/</code>.</p>
+      <p>If the article is already published elsewhere, you can use its full URL as <code>href</code> instead of a local file.</p>
+
+      <h2><span class="step">02</span>Register it in the matching content file</h2>
+      <p>Open <code>content/notes.js</code> and add an entry to <code>window.SITE_NOTES</code>:</p>
+      <pre><code>{
+  title: "My First Note",
+  date: "2026-12-20",
+  category: "Note",
+  summary: "One or two sentences about what this note covers.",
+  tags: ["Writing", "Thinking"],
+  format: "MD",
+  href: "content/files/notes/my-first-note.md",
+}</code></pre>
+      <p><code>title</code>, <code>date</code>, <code>category</code>, and <code>href</code> are required for notes; <code>summary</code>, <code>tags</code>, and <code>featured</code> are optional. For papers, add an entry to <code>content/papers.js</code> with <code>authors</code>, <code>venue</code>, <code>highlight</code>, and <code>links</code>; for open-source work, use <code>content/open-source.js</code> with <code>project</code>, <code>repo</code>, and <code>role</code>.</p>
+
+      <h2><span class="step">03</span>Save and refresh</h2>
+      <p>Refresh the homepage and the articles page. The entry appears automatically under the right group and category filter. How each format opens:</p>
+      <ul>
+        <li><strong>PDF</strong>: previews in the in-page modal; download or open in a new window from the modal header;</li>
+        <li><strong>Markdown</strong>: rendered by <code>article.html</code> inside the modal and on its own reading page; the download button keeps the original <code>.md</code> file;</li>
+        <li><strong>HTML or external links</strong>: open in a new tab by default. Add <code>preview: true</code> to preview HTML in the modal, or <code>preview: false</code> to open a PDF directly.</li>
+      </ul>
+
+      <div class="article-callout">
+        <p><strong>Two handy settings</strong></p>
+        <p>To pin an article to the top of the list, add <code>featured: true</code>. Otherwise entries are sorted by <code>date</code>, newest first.</p>
+        <p>To preview locally, run <code>python3 -m http.server 8000</code> in the site root and open <code>http://localhost:8000</code>.</p>
+      </div>
+
+      <p>Finally, replace the sample entries with your own content, upload the whole folder to your GitHub repository, and enable GitHub Pages. Full steps are in <code>README.md</code> at the repository root.</p>
+    </div>
+
+    <footer class="article-footer">
+      <span>Written December 2026 · Category: Tutorial</span>
+      <a href="../../articles.html">&larr; Back to Articles</a>
+    </footer>
+  </main>
+</body>
+</html>

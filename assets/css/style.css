@@ -2,7 +2,7 @@
    个人主页样式 · 学术 / 技术风格
    01. 变量与基础样式
    02. 顶部导航
-   03. 首页简介
+   03. 首页（简介 / Recent Work / 研究方向）
    04. 通用区块与文章列表
    05. 关于我 / 联系 / 页脚
    06. 文章预览弹窗
@@ -214,72 +214,32 @@ button {
   background: var(--ink);
 }
 
-/* ---------- 03. 首页简介 ---------- */
-.intro {
-  padding: clamp(40px, 6vw, 64px) 0 clamp(40px, 5vw, 56px);
+/* ---------- 03. 首页（简介 / Recent Work / 研究方向） ---------- */
+/* 顶部：低调精简的个人信息 */
+.home-hero {
+  padding: clamp(28px, 4vw, 42px) 0 clamp(20px, 3vw, 30px);
 }
 
-.intro-head {
+.home-identity {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 28px;
-}
-
-.intro-identity {
+  align-items: center;
+  gap: 14px;
   min-width: 0;
-  padding-top: 4px;
 }
 
-.intro-name {
-  margin: 0;
-  color: var(--ink);
-  font-family: var(--font-serif);
-  font-size: clamp(2.05rem, 4.2vw, 2.7rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-}
-
-.intro-en {
-  margin: 8px 0 0;
-  color: var(--faint);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  line-height: 1.5;
-  text-transform: uppercase;
-}
-
-.intro-role {
-  margin: 18px 0 0;
-  color: var(--ink);
-  font-size: 1.02rem;
-  font-weight: 600;
-  line-height: 1.6;
-}
-
-.intro-affiliation {
-  margin: 3px 0 0;
-  color: var(--muted);
-  font-size: 0.9rem;
-  line-height: 1.65;
-}
-
-.intro-photo {
+.hero-photo {
   position: relative;
   flex: none;
-  width: 148px;
-  aspect-ratio: 1 / 1;
-  margin: 4px 0 0;
+  width: 56px;
+  height: 56px;
+  margin: 0;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 6px;
   background: #e9ece9;
 }
 
-.intro-photo img {
+.hero-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -294,49 +254,377 @@ button {
   background: #e9ece9;
   color: var(--muted);
   font-family: var(--font-serif);
-  font-size: 3.2rem;
+  font-size: 1.45rem;
   font-weight: 600;
   line-height: 1;
 }
 
-.intro-photo.is-fallback img {
+.hero-photo.is-fallback img {
   display: none;
 }
 
-.intro-photo.is-fallback .portrait-fallback {
+.hero-photo.is-fallback .portrait-fallback {
   display: flex;
 }
 
-.intro-bio {
-  max-width: 70ch;
-  margin: 22px 0 0;
-  color: var(--ink-soft);
-  font-size: 1rem;
-  line-height: 1.85;
+.home-identity-text {
+  min-width: 0;
+}
+
+.home-role {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.home-bio {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 0.93rem;
+  line-height: 1.8;
   white-space: pre-line;
 }
 
-.intro-now {
+/* 顶部的研究方向：紧凑的标签式展示，和简介放在一起 */
+.home-interests {
+  margin-top: 14px;
+}
+
+.home-interests-label {
+  margin: 0 0 8px;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.interest-list {
   display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.interest-item {
+  display: inline-flex;
   align-items: baseline;
-  gap: 10px;
-  max-width: 70ch;
-  margin: 22px 0 0;
+  gap: 0 6px;
+  min-width: 0;
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  line-height: 1.5;
+}
+
+.interest-label {
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.interest-en {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  line-height: 1.5;
+}
+
+/* 主体：Recent Work */
+.home-work {
+  padding: 0 0 clamp(28px, 4vw, 42px);
+}
+
+.home-work-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 24px;
+  margin-bottom: 10px;
+}
+
+.home-work-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(1.48rem, 2.8vw, 1.76rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.home-work-sub {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.home-work-more {
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.6;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.home-work-more:hover {
+  color: var(--link);
+}
+
+.home-work-more-arrow {
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+
+.home-work-more:hover .home-work-more-arrow {
+  transform: translateX(2px);
+}
+
+.home-work-intro {
+  max-width: 66ch;
+  margin: 0 0 12px;
   color: var(--muted);
   font-size: 0.9rem;
   line-height: 1.75;
 }
 
-.intro-now-label {
-  flex: none;
-  padding-top: 2px;
-  color: var(--accent);
+.work-group + .work-group {
+  margin-top: 14px;
+}
+
+.work-group-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 2px;
+  color: var(--muted);
   font-family: var(--font-mono);
   font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   line-height: 1.5;
   text-transform: uppercase;
+}
+
+.work-group-title::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--line);
+}
+
+/* 论文列表：左侧发表处，右侧标题 / 作者 / 链接 */
+.pub-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  gap: 4px 24px;
+  padding: 20px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pub-item:last-child {
+  border-bottom: 0;
+}
+
+.pub-side {
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.pub-venue {
+  display: block;
+  color: var(--accent);
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.oss-project {
+  color: var(--ink);
+  font-size: 1.04rem;
+  font-style: normal;
+  letter-spacing: -0.005em;
+}
+
+.oss-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin: 5px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.oss-role {
+  font-weight: 500;
+}
+
+.oss-repo {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  overflow-wrap: anywhere;
+}
+
+.oss-role + .oss-repo::before {
+  content: "·";
+  margin: 0 7px;
+  color: var(--faint);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+}
+
+.pub-highlight {
+  display: inline-block;
+  max-width: 100%;
+  margin-top: 6px;
+  padding: 1px 5px;
+  border: 1px solid rgba(143, 60, 37, 0.28);
+  border-radius: 3px;
+  background: rgba(143, 60, 37, 0.06);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  white-space: normal;
+}
+
+.pub-body {
+  min-width: 0;
+}
+
+.pub-title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(1.12rem, 2vw, 1.26rem);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.45;
+}
+
+.pub-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pub-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.pub-item:hover .pub-link,
+.pub-item:focus-within .pub-link {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.pub-item:focus-within {
+  outline: 2px solid var(--link);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.pub-link:focus-visible {
+  outline: none;
+}
+
+.pub-authors {
+  margin: 5px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.pub-authors strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.pub-summary {
+  max-width: 68ch;
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+
+.pub-footnote {
+  margin: 8px 0 0;
+  color: var(--faint);
+  font-size: 0.76rem;
+  line-height: 1.6;
+}
+
+.pub-item .article-extra-links {
+  margin-top: 9px;
+}
+
+/* 其他文章列表（Writing 分组） */
+.work-list .article-item {
+  grid-template-columns: 116px minmax(0, 1fr);
+  gap: 4px 24px;
+  padding: 20px 0 22px;
+}
+
+.work-list .article-item:last-child {
+  border-bottom: 0;
+}
+
+.work-list .article-title {
+  font-size: clamp(1.1rem, 2vw, 1.24rem);
+}
+
+.work-list .article-summary {
+  max-width: 72ch;
+  margin-top: 7px;
+  font-size: 0.94rem;
+  line-height: 1.8;
+}
+
+.work-list .article-featured,
+.work-list .article-tags {
+  display: none;
+}
+
+.work-empty {
+  padding: 22px 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+
+.work-empty p {
+  margin: 0;
 }
 
 .link-row {
@@ -369,80 +657,6 @@ button {
 .link-row a:hover {
   color: var(--link-hover);
   text-decoration-color: currentColor;
-}
-
-/* 首页研究方向 */
-.interests {
-  max-width: 70ch;
-  margin: 30px 0 0;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-}
-
-.block-label {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2px 10px;
-  margin: 0 0 10px;
-  color: var(--ink);
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  font-weight: 650;
-  line-height: 1.5;
-}
-
-.block-label-en {
-  color: var(--faint);
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.interest-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 28px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.interest-item {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 10px;
-  padding: 8px 0 8px 14px;
-  border-bottom: 1px dashed var(--line);
-  position: relative;
-  min-width: 0;
-}
-
-.interest-item::before {
-  content: "";
-  position: absolute;
-  top: 1.05em;
-  left: 0;
-  width: 5px;
-  height: 5px;
-  background: var(--link);
-}
-
-.interest-label {
-  color: var(--ink-soft);
-  font-size: 0.93rem;
-  font-weight: 500;
-  line-height: 1.6;
-}
-
-.interest-en {
-  color: var(--faint);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  line-height: 1.6;
 }
 
 /* ---------- 04. 通用区块与文章列表 ---------- */
@@ -762,7 +976,7 @@ button {
 
 .fact-row {
   display: grid;
-  grid-template-columns: 74px minmax(0, 1fr);
+  grid-template-columns: 88px minmax(0, 1fr);
   gap: 12px;
   padding: 10px 0;
   border-bottom: 1px solid var(--line);
@@ -814,6 +1028,29 @@ button {
 
 .footer-inner p {
   margin: 0;
+}
+
+/* 首页页脚：单位与联系方式 */
+.footer-home-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin-bottom: 6px;
+}
+
+.footer-affiliation {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.7;
+}
+
+.footer-links.link-row {
+  margin: 0;
+  gap: 2px 16px;
+  font-size: 0.84rem;
 }
 
 .back-top {
@@ -1025,6 +1262,17 @@ button {
   padding: clamp(30px, 5vw, 54px) 0 64px;
 }
 
+/* 在文章页弹窗中嵌入显示 Markdown 阅读页时，隐藏外层顶栏与底部 */
+.article-page.is-embedded .article-topbar,
+.article-page.is-embedded .article-footer {
+  display: none;
+}
+
+.article-page.is-embedded .article-shell {
+  padding-top: 26px;
+  padding-bottom: 30px;
+}
+
 .article-eyebrow {
   display: flex;
   flex-wrap: wrap;
@@ -1142,6 +1390,24 @@ button {
   color: var(--muted);
 }
 
+.article-prose blockquote {
+  margin: 20px 0;
+  padding: 12px 18px;
+  border-left: 3px solid var(--line-strong);
+  color: var(--muted);
+  font-style: italic;
+}
+
+.article-prose blockquote p {
+  margin: 0;
+}
+
+.article-prose hr {
+  margin: 28px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
 .article-prose code {
   padding: 0.12em 0.38em;
   border-radius: 3px;
@@ -1225,10 +1491,6 @@ button {
 
 /* ---------- 08. 响应式与辅助规则 ---------- */
 @media (max-width: 760px) {
-  .interest-list {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .about-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
@@ -1244,39 +1506,93 @@ button {
     font-size: 0.86rem;
   }
 
-  .intro {
-    padding-top: 30px;
-    padding-bottom: 32px;
+  .home-hero {
+    padding-top: 24px;
+    padding-bottom: 22px;
   }
 
-  .intro-head {
-    gap: 20px;
-  }
-
-  .intro-name {
-    font-size: clamp(1.95rem, 9vw, 2.25rem);
-  }
-
-  .intro-role {
+  .home-bio {
     margin-top: 14px;
-    font-size: 0.98rem;
+    font-size: 0.9rem;
+    line-height: 1.75;
   }
 
-  .intro-photo {
-    width: 92px;
-    margin-top: 4px;
-    border-radius: 5px;
-  }
-
-  .intro-bio {
-    margin-top: 18px;
-    font-size: 0.95rem;
-    line-height: 1.8;
-  }
-
-  .intro-now {
+  .home-interests {
     margin-top: 12px;
+  }
+
+  .home-interests-label {
+    margin-bottom: 7px;
+  }
+
+  .interest-list {
+    gap: 5px 6px;
+  }
+
+  .interest-item {
+    padding: 2px 9px;
+  }
+
+  .interest-label {
+    font-size: 0.78rem;
+  }
+
+  .home-work-title {
+    font-size: 1.4rem;
+  }
+
+  .work-group + .work-group {
+    margin-top: 10px;
+  }
+
+  .pub-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+    padding: 16px 0 18px;
+  }
+
+  .pub-side {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    padding-top: 0;
+  }
+
+  .pub-venue {
+    font-size: 0.86rem;
+  }
+
+  .pub-highlight {
+    margin-top: 0;
+  }
+
+  .pub-title {
+    font-size: 1.06rem;
+  }
+
+  .pub-authors {
+    font-size: 0.86rem;
+  }
+
+  .pub-summary {
     font-size: 0.88rem;
+    line-height: 1.7;
+  }
+
+  .work-list .article-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+    padding: 16px 0 18px;
+  }
+
+  .work-list .article-title {
+    font-size: 1.08rem;
+  }
+
+  .work-list .article-summary {
+    font-size: 0.9rem;
+    line-height: 1.75;
   }
 
   .link-row {
@@ -1314,7 +1630,7 @@ button {
   }
 
   .fact-row {
-    grid-template-columns: 70px minmax(0, 1fr);
+    grid-template-columns: 82px minmax(0, 1fr);
     gap: 10px;
   }
 
@@ -1322,6 +1638,12 @@ button {
     align-items: flex-start;
     flex-direction: column;
     gap: 6px;
+  }
+
+  .footer-home-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
   }
 
   /* 弹窗在手机上铺满全屏 */
@@ -1421,8 +1743,9 @@ button {
     font-size: 0.83rem;
   }
 
-  .intro-photo {
-    width: 82px;
+  .hero-photo {
+    width: 48px;
+    height: 48px;
   }
 }
 

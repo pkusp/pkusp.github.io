@@ -1,158 +1,220 @@
 # 个人主页（GitHub Pages）
 
-一个纯静态、零依赖的学术 / 技术风格个人主页，拆分为四个页面：
+一个纯静态、零依赖的学术 / 技术风格个人主页，包含五个页面：
 
-- **首页** `index.html`：只放个人简介、研究方向与联系方式
-- **文章** `articles.html`：论文 / 技术笔记列表、分类筛选、PDF 弹窗预览
+- **首页** `index.html`：精简个人信息、Research Interests 与 Recent Work（Publications / Open Source / Writing）
+- **文章** `articles.html`：全部内容的分类筛选列表，支持 PDF 与 Markdown 弹窗预览
+- **阅读页** `article.html`：把本地 `.md` 文件渲染成网页（`article.html?file=...`）
 - **关于** `about.html`：研究背景与个人信息
 - **联系** `contact.html`：邮箱与 GitHub 等主页链接
 
-不需要安装任何框架或构建工具，日常更新只需要修改 `content.js`。
+不需要安装任何框架或构建工具。日常更新只需要编辑 `content/` 目录下的文件，新增文章按类型放到对应文件即可。
 
-所有站点文件都在**同一层目录**里，没有子文件夹。这样可以直接在 GitHub 网页上全选文件上传，不需要上传文件夹。
-
-## 一、能直接作为 `https://<用户名>.github.io/` 打开吗？
-
-可以。**代码库和 GitHub Pages 用的是同一个仓库**，不需要分成两个仓库。要做到 `https://<用户名>.github.io/` 这种地址，只需要满足两点：
-
-1. 仓库名必须正好是 `<你的 GitHub 用户名>.github.io`（例如 `pkusp.github.io`，对应 <https://pkusp.github.io/>）；
-2. 把 `personal-site` 目录里的**所有文件**放在仓库根目录，根目录直接能看到 `index.html`。
-
-正确的仓库结构（平铺，无子文件夹）：
+## 目录结构
 
 ```text
-pkusp.github.io/              ← GitHub 仓库根目录
-├── index.html                ← 首页（个人简介）
-├── articles.html             ← 文章页
-├── about.html                ← 关于页
-├── contact.html              ← 联系页
-├── style.css                 ← 全部样式
-├── app.js                    ← 渲染、筛选、弹窗等交互
-├── content.js                ← ★ 日常只需要改这个文件
-├── avatar.svg                ← 头像占位图（如果启用了头像）
-├── favicon.svg               ← 浏览器标签图标
-├── add-new-article.html      ← 示例 HTML 文章（可删除）
-├── sample-article.pdf        ← 示例 PDF 文章（可删除）
-├── .nojekyll                 ← 可选，隐藏文件
-└── README.md                 ← 本说明（可选）
+pkusp.github.io/
+├── index.html                       ← 首页
+├── articles.html                    ← 文章页（列表 + 分类筛选 + 预览弹窗）
+├── article.html                     ← Markdown 阅读页（?file=...）
+├── about.html                       ← 关于页
+├── contact.html                     ← 联系页
+├── assets/
+│   ├── css/style.css                ← 全部样式
+│   ├── js/
+│   │   ├── app.js                   ← 页面渲染、筛选、弹窗、Recent Work
+│   │   └── markdown.js              ← 轻量 Markdown 渲染器（无外部依赖）
+│   └── img/
+│       ├── avatar.svg               ← 头像占位图（可选）
+│       └── favicon.svg              ← 浏览器标签图标
+├── content/                         ← ★ 日常只需要改这里
+│   ├── site.js                      ← 个人信息、链接、研究方向、首页/关于/联系页文案
+│   ├── papers.js                    ← 论文（Publications）
+│   ├── open-source.js               ← 开源仓库与贡献（Open Source）
+│   ├── notes.js                     ← 笔记 / 文章（Writing）
+│   ├── templates/note.md            ← 新建 Markdown 笔记的模板
+│   ├── files/
+│   │   ├── notes/flow-matching-notes.md   ← 示例笔记
+│   │   └── papers/                  ← 论文 PDF / Markdown 放这里
+│   └── examples/add-new-article.html      ← 添加文章的 HTML 示例（可删除）
+├── README.md
+└── .nojekyll                        ← 可选，隐藏文件
 ```
 
 说明：
 
-- 如果仓库名不是 `<用户名>.github.io`（例如叫 `homepage`），同样可以发布，只是访问地址会变成 `https://<用户名>.github.io/<仓库名>/`，所有链接都是相对路径，两种方式都能正常使用。
-- 本项目不需要 Jekyll 或任何构建工具。`.nojekyll` 只是让 GitHub Pages 跳过 Jekyll 处理；这个文件是隐藏文件，网页上传时如果选不到可以忽略，或在仓库里用 **Add file → Create new file** 新建一个文件名为 `.nojekyll` 的空文件。
+- 如果仓库名正好是 `<你的 GitHub 用户名>.github.io`，站点地址就是 `https://<用户名>.github.io/`；其他仓库名也可以，所有路径都是相对路径，访问地址会变成 `https://<用户名>.github.io/<仓库名>/`。
+- 本项目不需要 Jekyll 或任何构建工具。`.nojekyll` 只是让 GitHub Pages 跳过 Jekyll 处理；这个文件是隐藏文件，网页上传时选不到可以忽略，或在仓库里用 **Add file → Create new file** 新建空文件 `.nojekyll`。
 
 ## 本地预览
 
-在 `personal-site` 目录下运行：
+在项目根目录运行：
 
 ```bash
 python3 -m http.server 8000
 ```
 
-浏览器打开 <http://localhost:8000>。也可以直接双击 `index.html` 查看，但建议用本地服务器，PDF 预览更稳定。
+浏览器打开 <http://localhost:8000>。Markdown 内容通过 `fetch` 读取文件，所以请用本地服务器或 GitHub Pages 预览，不要直接用 `file://` 双击打开。
 
-## 二、修改个人信息
+## 一、修改个人信息与站点文案（content/site.js）
 
-打开 `content.js`，按中文注释改对应的值，保存后刷新页面即可：
+打开 `content/site.js`，按注释改对应的值，保存后刷新即可（站点文案目前全部为英文）：
 
 | 配置项 | 显示位置 / 作用 |
 | --- | --- |
 | `meta` | 首页的浏览器标签页标题、搜索引擎描述 |
-| `profile.name` / `nameEn` | 姓名 / 第二姓名（如中文名；与 `name` 相同或留空时不显示） |
-| `profile.role` / `affiliation` | 身份一句话 / 单位与城市（`affiliation` 可留空 `""` 隐藏） |
-| `profile.bio` / `currently` | 首页个人简介 / “Now” 一行近况（留空则隐藏） |
-| `profile.interests` | 首页“研究方向”列表，每项 `{ label: "中文", en: "English" }` |
-| `profile.avatar` | 首页头像文件名；留空 `""` 则不显示头像 |
-| `profile.email` | 邮箱；留空 `""` 可隐藏。首页与联系页共用 |
-| `profile.links` | 主页链接列表（GitHub / Google Scholar / arXiv / CV 等）；首页与联系页共用 |
-| `writing.title` / `intro` | 文章页的标题、引导语 |
-| `articles` | 文章列表（见下一节） |
+| `profile.name` | 姓名（显示在导航栏、页脚和标签页标题） |
+| `profile.role` / `affiliation` | 身份一句话（首页顶部）/ 单位与城市（首页页脚，可留空 `""` 隐藏） |
+| `profile.bio` | 首页顶部个人简介 |
+| `profile.interests` | 首页顶部“Research Interests”标签列表，每项 `{ label: "Large Language Models" }`（可选 `en` 作补充说明） |
+| `profile.avatar` | 头像路径，例如 `"assets/img/me.jpg"`；留空则不显示头像 |
+| `profile.email` | 邮箱；留空 `""` 可隐藏。首页页脚与联系页共用 |
+| `profile.links` | 主页链接列表（GitHub / Google Scholar / arXiv / CV 等）；首页页脚与联系页共用 |
+| `recentWork` | 首页 Recent Work 的标题、分组标题、`limit` 显示条数、右侧链接等 |
+| `writing.title` / `intro` | 文章页的标题、引导语、筛选按钮“全部”文字 |
 | `about.title` / `paragraphs` / `facts` | 关于页的标题、正文段落、右侧信息表 |
 | `contact.title` / `text` | 联系页的标题与说明文字 |
 | `footer.tagline` | 页脚的一句话 |
 
 补充说明：
 
-- **换头像**：把照片（建议 1:1 方图，如 `me.jpg`）放到 `personal-site` 根目录，再把 `profile.avatar` 改成 `"me.jpg"`。留空则不显示头像；图片加载失败时显示姓名首字作为兜底。
-- **换链接**：修改 `profile.links` 里的 `label` 和 `url`；不需要的平台直接删掉整行，想加新平台就复制一行。链接可以是完整网址，也可以是同目录文件名（如 `cv.pdf`）。
-- **改名字**：除了 `content.js`，四个 HTML 文件 `<head>` 里的 `<title>`、`description` 和 `author` 也写着名字（给搜索引擎和分享预览用），改名时一并替换；页面正文里的名字会自动同步。
-- **导航与页脚**：导航文字和结构直接写在四个 HTML 文件里；导航栏的站点名称和页脚内容会通过 `data-bind` 自动同步 `content.js`。
-- **子页面标题**：文章 / 关于 / 联系页的标签页标题会自动变为 `文章 · 姓名`、`关于 · 姓名`、`联系 · 姓名`。
+- **换头像**：把照片（建议 1:1 方图，如 `me.jpg`）放到 `assets/img/`，再把 `profile.avatar` 改成 `"assets/img/me.jpg"`。
+- **换链接**：修改 `profile.links` 里的 `label` 和 `url`；链接也可以是站内文件路径（如 `assets/files/cv.pdf`）。
+- **改名字**：除了 `content/site.js`，五个页面 HTML 的 `<head>` 里的 `<title>`、`description` 和 `author` 也写着名字（供搜索引擎和分享预览使用），改名时一并替换；页面正文里的名字会自动同步。
+- **导航与页脚**：导航文字直接写在五个 HTML 里；导航栏名称和页脚文案通过 `data-bind` 自动同步 `content/site.js`。
+- **子页面标题**：文章 / 关于 / 联系页的标签页标题会自动变为 `Articles · 姓名`、`About · 姓名`、`Contact · 姓名`。
 
-## 三、添加一篇文章
+## 二、添加内容（按类型分文件）
 
-1. 把文章文件放到 `personal-site` 根目录（和 `index.html` 同一层），例如 `my-post.pdf` 或 `my-post.html`。
-2. 打开 `content.js`，在 `articles: [ ... ]` 里添加一项：
+内容按类型拆到三个文件，各自独立，互不影响。保存后刷新首页和文章页即可自动同步。
+
+### 1. 添加笔记 / 文章（Writing）→ content/notes.js
+
+1. 复制模板 `content/templates/note.md` 到 `content/files/notes/`，例如 `content/files/notes/my-first-note.md`，用任意文本编辑器写内容（支持标题、段落、列表、引用、代码块、粗体、斜体、链接、分隔线）。
+2. 打开 `content/notes.js`，在 `window.SITE_NOTES` 列表里加一项：
 
 ```js
 {
-  title: "我的第一篇文章",
-  date: "2026-12-20",
-  category: "随笔",
-  summary: "用一两句话介绍这篇文章写了什么。",
-  tags: ["标签一", "标签二"],
-  format: "PDF",
-  href: "my-post.pdf",
+  title: "My First Note",
+  date: "2026-03-01",
+  category: "Note", // Note / Essay / Tutorial 等，用于文章页筛选
+  summary: "One or two sentences about what this note covers.",
+  tags: ["LLM", "Agents"],
+  format: "MD",
+  href: "content/files/notes/my-first-note.md",
 },
 ```
 
-3. 保存并刷新**文章页**（`articles.html`），文章、分类筛选和文章数量会自动更新。
+3. 刷新首页（进入 Writing 分组）和文章页（可按 `category` 筛选）。
 
-论文条目可以额外加上作者、发表处和链接，会以论文列表的格式显示：
+### 2. 添加论文（Publications）→ content/papers.js
+
+1. 把论文 PDF（或 Markdown 文件）放到 `content/files/papers/`。
+2. 打开 `content/papers.js`，在 `window.SITE_PAPERS` 列表里加一项：
 
 ```js
 {
   title: "Your Paper Title",
-  date: "2026-10-01",
-  category: "论文",
-  authors: ["Roc Shi", "Coauthor A"],
-  venue: "arXiv preprint",
-  summary: "一句话概括问题、方法与结论。",
+  date: "2026-06-01",
+  authors: ["Roc Shi*", "Coauthor A*", "Coauthor B†"], // * / † 会原样显示，本人姓名自动加粗
+  venue: "NeurIPS 2026", // 首页左侧显示的发表处
+  highlight: "Oral", // 可选：Oral / Spotlight / Best Paper Award
+  summary: "One sentence summarizing the problem, method, and result.",
+  tags: ["LLM", "Agent"],
   format: "PDF",
-  href: "your-paper.pdf",
+  href: "content/files/papers/your-paper.pdf",
   links: [
+    { label: "Paper", url: "content/files/papers/your-paper.pdf" },
     { label: "arXiv", url: "https://arxiv.org/abs/xxxx.xxxxx" },
     { label: "Code", url: "https://github.com/pkusp/your-repo" },
+    { label: "BibTeX", url: "https://..." },
+  ],
+  footnote: "* Equal contribution. † Corresponding author.",
+},
+```
+
+3. 刷新首页：论文会出现在 **Publications** 分组（学术论文格式：左侧发表处与高亮标签，右侧标题、作者、摘要、`[Paper] [arXiv] [Code]` 链接和脚注），同时同步到文章页。
+
+### 3. 添加开源贡献 / 代码库（Open Source）→ content/open-source.js
+
+打开 `content/open-source.js`，在 `window.SITE_OPEN_SOURCE` 列表里加一项：
+
+```js
+{
+  title: "Your Open-Source Project",
+  date: "2026-09-01",
+  project: "MyTool", // 首页左侧显示的项目名
+  repo: "pkusp/my-tool", // 标题下方的仓库路径
+  role: "Author", // Issue author / Contributor / Maintainer
+  highlight: "Open Source", // Bug Report / Merged / Author / Maintainer
+  summary: "One sentence describing the repository or contribution.",
+  format: "Link",
+  href: "https://github.com/pkusp/my-tool",
+  links: [
+    { label: "GitHub", url: "https://github.com/pkusp/my-tool" },
+    { label: "Docs", url: "https://..." },
   ],
 },
 ```
 
-### 字段说明
+刷新后该条目会出现在首页 **Open Source** 分组，也会同步到文章页。
+
+### 4. 添加 HTML 文章（可选）
+
+如果有一篇纯 HTML 文章，把文件放到 `content/files/` 下任意位置（例如 `content/files/notes/my-post.html`），然后在 `content/notes.js` 或 `content/papers.js` 中添加 `format: "HTML"`、`href: "content/files/notes/my-post.html"` 的条目即可。参考完整示例：`content/examples/add-new-article.html`。
+
+## 三、首页 Recent Work 与排序规则
+
+首页中部展示 Recent Work，固定分为三个分组并按以下顺序渲染：
+
+**Publications → Open Source → Writing**
+
+- **Publications**：来自 `content/papers.js`，学术论文格式
+- **Open Source**：来自 `content/open-source.js`，项目 / 贡献格式
+- **Writing**：来自 `content/notes.js`，文章列表格式
+- 首页最多显示 `recentWork.limit` 条（默认 5 条），按 **Publications → Open Source → Writing** 的优先级补足名额；因此论文始终优先显示在前面。
+- 每个分组内的排序：`featured: true` 优先，其次 `date` 从新到旧；同日保持填写顺序。
+- 文章页（`articles.html`）汇总三类内容，分类筛选按钮由每条的 `category` 自动生成（论文默认 `Paper`，开源默认 `Open Source`，笔记默认 `Note`）；列表排序同样是 `featured` 优先，其次日期从新到旧。
+
+## 四、字段说明
 
 | 字段 | 是否必填 | 说明 |
 | --- | --- | --- |
-| `title` | 是 | 文章标题 |
+| `title` | 是 | 标题 |
 | `date` | 是 | 日期，如 `"2026-12-20"`；列表按日期从新到旧排列 |
-| `category` | 是 | 分类，会自动生成筛选按钮 |
-| `format` | 是 | 显示的格式标签，如 `"PDF"`、`"HTML"`、`"链接"` |
-| `href` | 是 | 同目录文件名（如 `"my-post.pdf"`）或完整网址 `https://...` |
+| `category` | 笔记必填 | 分类，会自动生成文章页筛选按钮；论文默认 `Paper`，开源默认 `Open Source`，笔记默认 `Note` |
+| `href` | 是 | 站内路径（如 `"content/files/notes/my-note.md"`、`"content/files/papers/paper.pdf"`）或完整网址 `https://...` |
+| `format` | 否 | 格式标签，如 `"PDF"`、`"MD"`、`"HTML"`、`"Link"`；未填时根据 `href` 自动推断 |
 | `summary` | 否 | 列表里展示的摘要 |
-| `authors` | 否 | 作者列表，如 `["Roc Shi", "Coauthor A"]`；与 `profile.name` 相同的名字自动加粗（可带 `*` / `†` 标记） |
-| `venue` | 否 | 发表处，如 `"ACL 2026"`、`"arXiv preprint"`，以斜体显示 |
+| `authors` | 否 | 论文作者列表，如 `["Roc Shi", "Coauthor A"]`；与 `profile.name` 相同的名字自动加粗（可带 `*` / `†` 标记） |
+| `venue` | 否 | 论文发表处，如 `"ACL 2026"`、`"arXiv preprint"`，首页以斜体显示在左侧 |
+| `highlight` | 否 | 首页高亮标签：论文如 `"Oral"`、`"Spotlight"`、`"Best Paper Award"`；开源如 `"Bug Report"`、`"Merged"`、`"Maintainer"` |
+| `footnote` | 否 | 首页论文 / 开源条目底部的小字注释，如 `"* Equal contribution. † Corresponding author."` |
+| `project` | 开源必填 | 开源项目短名，首页左侧显示，如 `"vLLM"` |
+| `repo` | 否 | 开源仓库路径，标题下方显示，如 `"vllm-project/vllm"` |
+| `role` | 否 | 开源条目中的角色，如 `"Issue author"`、`"Contributor"`、`"Maintainer"` |
 | `links` | 否 | 额外链接，如 `[{ label: "arXiv", url: "..." }, { label: "Code", url: "..." }]`，显示为 `[arXiv] [Code]` |
 | `tags` | 否 | 标签数组，如 `["LLM", "Agent"]` |
-| `featured` | 否 | 设为 `true` 时置顶，并显示“置顶”标记 |
-| `preview` | 否 | 是否站内弹窗预览。PDF 默认 `true`；HTML 与外链默认 `false`。可用 `true` / `false` 强制覆盖 |
+| `featured` | 否 | 设为 `true` 时置顶，并显示“Featured”标记 |
+| `preview` | 否 | 是否站内弹窗预览。PDF 与 Markdown 默认 `true`；HTML 与外链默认 `false`。可用 `true` / `false` 强制覆盖 |
+| `kind` | 否 | 一般不用填（文件已经决定分组）；如需强制可写 `"paper"` / `"opensource"` / `"writing"` |
 
 **打开方式**
 
 - PDF：点击后在文章页的弹窗内预览，右上角可下载或在新窗口打开。
+- Markdown（`.md` / `.markdown`）：点击后在弹窗内渲染预览（由 `article.html` 渲染），右上角可下载原始 `.md` 文件或在新窗口打开完整阅读页；直接修改 `.md` 文本并刷新即可更新内容。
 - HTML 或外链：默认在新标签页打开；想让 HTML 也在弹窗内打开，加上 `preview: true`。
 - 按住 `Ctrl` / `Cmd` 点击，或使用鼠标中键，始终走浏览器默认的新标签页行为。
 
-**排序规则**：`featured: true` 的文章排最前，其余按 `date` 从新到旧；同日期保持填写顺序。
+**删除示例**：不需要示例内容时，删除 `content/files/notes/flow-matching-notes.md` 和 `content/notes.js` 中对应条目；如不需要 vLLM 开源示例，删除 `content/open-source.js` 中对应条目；`content/examples/add-new-article.html` 也可直接删除。
 
-**删除示例**：不需要示例文章时，删除 `sample-article.pdf`、`add-new-article.html`，以及 `content.js` 中对应的两项配置。示例 HTML 文章里的站点名称“Roc Shi”是直接写在 `add-new-article.html` 里的，如果保留它作为模板，改名时记得一并替换。
+## 五、发布到 GitHub Pages
 
-## 四、发布到 GitHub Pages
-
-### 方式 A：网页直接上传文件（不用装任何工具）
+### 方式 A：网页直接上传（不用装任何工具）
 
 1. 在 GitHub 新建一个公开仓库，仓库名填 `pkusp.github.io`（即 `<你的用户名>.github.io`）。
 2. 进入仓库页面，点击 **Add file → Upload files**。
-3. 在本地打开 `personal-site` 文件夹，**全选里面的所有文件**（Windows 按 `Ctrl+A`，Mac 按 `Cmd+A`），拖进 GitHub 的上传区域，或点击 `choose your files` 后多选这些文件。因为所有文件都在同一层，不需要选择文件夹。
-   - `index.html`、`articles.html`、`about.html`、`contact.html`、`style.css`、`app.js`、`content.js`、`avatar.svg`、`favicon.svg`、`add-new-article.html`、`sample-article.pdf` 都要上传到**仓库根目录**。
+3. 把整个 `pkusp.github.io` 文件夹里的全部内容（包含 `assets/`、`content/` 文件夹和根目录的 HTML、README）拖进上传区域；GitHub 网页上传支持文件夹，会保留目录结构。根目录必须能看到 `index.html`。
    - `.nojekyll` 是隐藏文件，选不到可以跳过；需要的话在仓库页用 **Add file → Create new file**，文件名填 `.nojekyll`，内容留空，提交即可。
 4. 页面底部填写提交说明（如 `Create personal homepage`），点击 **Commit changes**。
 5. 打开仓库的 **Settings → Pages**，在 **Build and deployment** 下选择：
@@ -161,12 +223,12 @@ python3 -m http.server 8000
    - 点击 **Save**。
 6. 等待 1–3 分钟，访问 `https://pkusp.github.io/`。
 
-以后修改内容时，网页上传同样的文件再提交即可覆盖同名文件（例如改完 `content.js` 后单独上传 `content.js`）；新增文章时，把 PDF 和更新后的 `content.js` 一起上传到仓库根目录。
+以后修改内容时，上传对应的 `content/*.js` 和新增的 Markdown / PDF 文件到相同路径即可覆盖更新。
 
 ### 方式 B：命令行（以后更新更省事）
 
 ```bash
-cd personal-site
+cd pkusp.github.io
 git init
 git add .
 git commit -m "Create personal homepage"
@@ -175,14 +237,15 @@ git remote add origin https://github.com/<你的GitHub用户名>/<仓库名>.git
 git push -u origin main
 ```
 
-如果仓库已经存在，把 `personal-site` 里的所有文件复制到已克隆仓库的根目录，再 `git add . && git commit -m "Update site" && git push`。
+如果仓库已经存在，把项目里的所有文件（保持 `assets/`、`content/` 目录结构）复制到已克隆仓库的根目录，再 `git add . && git commit -m "Update site" && git push`。
 
 > 如果使用自定义域名，在仓库根目录添加一个名为 `CNAME` 的文件，内容写你的域名，并在域名服务商处配置解析。
 
 ## 常见问题
 
-- **PDF 在弹窗里没有显示？** 个别移动端浏览器不支持内嵌 PDF，点击弹窗右上角的“新窗口”即可直接打开或下载。
-- **头像 / 文章 404？** 文件名和 `content.js` 里的写法要完全一致（区分大小写和扩展名）；本地文件都和 `index.html` 放在同一层目录。
+- **Markdown 打开是空白 / 加载失败？** 请通过 `python3 -m http.server` 或 GitHub Pages 访问（`file://` 下无法 fetch `.md`）；并检查 `content/files/notes/` 下的文件名与 `content/notes.js` 中的 `href` 是否完全一致（区分大小写和扩展名）。
+- **新加的论文 / 开源没出现在首页？** 检查 `content/papers.js` / `content/open-source.js` 是否保存刷新；首页最多显示 `recentWork.limit` 条，并且优先 Publications → Open Source → Writing。
+- **PDF 在弹窗里没有显示？** 个别移动端浏览器不支持内嵌 PDF，点击弹窗右上角的“New Window”即可直接打开或下载。
 - **样式没有更新？** 强制刷新浏览器缓存（`Ctrl + Shift + R` / `Cmd + Shift + R`）。
-- **有外部依赖吗？** 没有。字体使用系统字体栈，不加载外部脚本、统计或字体文件，国内访问也很快。
-- **想换配色或字体？** 样式变量集中在 `style.css` 开头的 `:root` 中，常用的是 `--link`（链接蓝）、`--ink`（正文色）、`--muted`（次要文字）、`--line`（分隔线）和 `--font-serif` / `--font-sans` / `--font-mono`。
+- **有外部依赖吗？** 没有。字体使用系统字体栈，不加载外部脚本、统计或字体文件。
+- **想换配色或字体？** 样式变量集中在 `assets/css/style.css` 开头的 `:root` 中，常用的是 `--link`（链接蓝）、`--ink`（正文色）、`--muted`（次要文字）、`--line`（分隔线）和 `--font-serif` / `--font-sans` / `--font-mono`。

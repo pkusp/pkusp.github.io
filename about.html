@@ -1,26 +1,26 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>关于 · Roc Shi</title>
-  <meta name="description" content="关于 Roc Shi：人工智能方向的研究经历、研究方向与兴趣。">
+  <title>About · Roc Shi</title>
+  <meta name="description" content="About Roc Shi: research background, interests, and personal details.">
   <meta name="author" content="Roc Shi">
   <meta name="theme-color" content="#fbfbf9">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body id="top" data-page="about">
-  <a class="skip-link" href="#main">跳到主要内容</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html" data-bind="profile.name">Roc Shi</a>
-      <nav class="site-nav" aria-label="主导航">
-        <a class="nav-link" href="index.html">首页</a>
-        <a class="nav-link" href="articles.html">文章</a>
-        <a class="nav-link" href="about.html" aria-current="page">关于</a>
-        <a class="nav-link" href="contact.html">联系</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="articles.html">Articles</a>
+        <a class="nav-link" href="about.html" aria-current="page">About</a>
+        <a class="nav-link" href="contact.html">Contact</a>
       </nav>
     </div>
   </header>
@@ -29,15 +29,15 @@
     <div class="container">
       <header class="section-head">
         <h1 class="section-title" id="page-title">
-          <span data-bind="about.title">关于我</span>
-          <span class="section-title-en" aria-hidden="true">About</span>
+          <span data-bind="about.title">About</span>
+          <span class="section-title-en" aria-hidden="true">Background</span>
         </h1>
       </header>
 
       <div class="about-grid">
         <div class="about-paragraphs" id="about-paragraphs">
-          <p>我相信好的表达来自清晰的思考，也相信大多数问题都可以通过“先写下来”找到线索。工作之外，我喜欢阅读、散步、整理笔记，偶尔折腾一些没什么用但很好玩的小东西。</p>
-          <p>这个网站没有复杂的排版系统，也不追逐热点。它只是一个安静的地方，用来存放我认真写过的东西。如果其中某句话刚好对你有用，那就再好不过了。</p>
+          <p>I currently work on research and engineering in artificial intelligence, focusing on large language models, agents, and multimodal generation. I hope to produce work that offers both theoretical insight and practical impact.</p>
+          <p>I believe good writing comes from clear thinking, and that most problems can find their first clue by writing them down. This site is where I record my research progress, technical notes, and occasional reflections.</p>
         </div>
         <dl class="fact-list" id="about-facts"></dl>
       </div>
@@ -46,11 +46,14 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© <span id="year">2026</span> <span data-bind="profile.name">Roc Shi</span> · <span data-bind="footer.tagline">保持好奇，持续记录。</span></p>
+      <p>© <span id="year">2026</span> <span data-bind="profile.name">Roc Shi</span> · <span data-bind="footer.tagline">Stay curious, keep writing.</span></p>
     </div>
   </footer>
 
-  <script src="content.js"></script>
-  <script src="app.js" defer></script>
+  <script src="content/site.js"></script>
+  <script src="content/papers.js"></script>
+  <script src="content/open-source.js"></script>
+  <script src="content/notes.js"></script>
+  <script src="assets/js/app.js" defer></script>
 </body>
 </html>

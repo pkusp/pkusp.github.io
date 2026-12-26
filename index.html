@@ -1,75 +1,97 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Roc Shi · 个人主页</title>
-  <meta name="description" content="Roc Shi，人工智能方向研究者。这里记录我的研究方向、论文与技术笔记。">
+  <title>Roc Shi · AI Researcher</title>
+  <meta name="description" content="Roc Shi is an AI researcher. This site collects recent work, papers, and technical notes.">
   <meta name="author" content="Roc Shi">
   <meta name="theme-color" content="#fbfbf9">
-  <meta property="og:title" content="Roc Shi · 个人主页">
-  <meta property="og:description" content="Roc Shi，人工智能方向研究者。这里记录我的研究方向、论文与技术笔记。">
+  <meta property="og:title" content="Roc Shi · AI Researcher">
+  <meta property="og:description" content="Roc Shi is an AI researcher. This site collects recent work, papers, and technical notes.">
   <meta property="og:type" content="profile">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body id="top" data-page="home">
-  <a class="skip-link" href="#main">跳到主要内容</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html" data-bind="profile.name">Roc Shi</a>
-      <nav class="site-nav" aria-label="主导航">
-        <a class="nav-link" href="index.html" aria-current="page">首页</a>
-        <a class="nav-link" href="articles.html">文章</a>
-        <a class="nav-link" href="about.html">关于</a>
-        <a class="nav-link" href="contact.html">联系</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="index.html" aria-current="page">Home</a>
+        <a class="nav-link" href="articles.html">Articles</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="contact.html">Contact</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="intro" aria-labelledby="intro-title">
+    <!-- Compact intro: role, bio, and research interests -->
+    <section class="home-hero" aria-labelledby="intro-title">
       <div class="container">
-        <div class="intro-head">
-          <div class="intro-identity">
-            <h1 class="intro-name" id="intro-title" data-bind="profile.name">Roc Shi</h1>
-            <p class="intro-en" data-bind="profile.nameEn" hidden></p>
-            <p class="intro-role" data-bind="profile.role">人工智能方向研究者 · AI Researcher</p>
-            <p class="intro-affiliation" data-bind="profile.affiliation">PKU / Tencent · 中国 · 北京</p>
-          </div>
-          <figure class="intro-photo" hidden>
-            <img id="avatar-img" src="" width="400" height="400" alt="Roc Shi 的头像" data-bind-src="profile.avatar" data-bind-alt="profile.name">
+        <div class="home-identity">
+          <figure class="hero-photo" hidden>
+            <img id="avatar-img" src="" width="112" height="112" alt="Roc Shi's portrait" data-bind-src="profile.avatar" data-bind-alt="profile.name">
             <div class="portrait-fallback" aria-hidden="true">
               <span data-bind-initial="profile.name">R</span>
             </div>
           </figure>
+          <div class="home-identity-text">
+            <h1 class="sr-only" id="intro-title" data-bind="profile.name">Roc Shi</h1>
+            <p class="home-role" data-bind="profile.role">AI Researcher</p>
+          </div>
         </div>
 
-        <p class="intro-bio" data-bind="profile.bio">我的研究兴趣集中在人工智能领域，关注如何让模型更可靠地理解、推理与行动。这里整理我的研究方向、论文与技术笔记。</p>
+        <p class="home-bio" data-bind="profile.bio">Exploring how models understand, reason, and act. This site collects my recent work, papers, and technical notes.</p>
 
-        <ul class="link-row js-profile-links" id="profile-links" aria-label="联系方式与主页"></ul>
+        <div class="home-interests" id="interests">
+          <h2 class="home-interests-label" id="interests-title">Research Interests</h2>
+          <ul class="interest-list" id="interest-list" aria-labelledby="interests-title"></ul>
+        </div>
+      </div>
+    </section>
 
-        <section class="interests" id="interests" aria-labelledby="interests-title">
-          <h2 class="block-label" id="interests-title">研究方向 <span class="block-label-en">Research Interests</span></h2>
-          <ul class="interest-list" id="interest-list"></ul>
-        </section>
-
-        <p class="intro-now">
-          <span class="intro-now-label">Now</span>
-          <span data-bind="profile.currently">持续学习，专注人工智能方向的研究与工程实践。</span>
-        </p>
+    <!-- Main body: Recent Work -->
+    <section class="home-work" aria-labelledby="recent-work-title">
+      <div class="container">
+        <div class="home-work-head">
+          <h2 class="home-work-title" id="recent-work-title">
+            <span id="recent-work-title-text">Recent Work</span>
+            <span class="home-work-sub" id="recent-work-label" hidden></span>
+          </h2>
+          <a class="home-work-more" id="recent-work-more" href="articles.html">
+            <span data-more-label>All Articles</span>
+            <span class="home-work-more-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <p class="home-work-intro" id="recent-work-intro" hidden></p>
+        <div class="work-groups" id="recent-work-list"></div>
+        <div class="work-empty" id="recent-work-empty" hidden>
+          <p>Recent work is on its way. Stay tuned.</p>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>© <span id="year">2026</span> <span data-bind="profile.name">Roc Shi</span> · <span data-bind="footer.tagline">保持好奇，持续记录。</span></p>
+    <div class="container">
+      <div class="footer-home-row">
+        <p class="footer-affiliation" data-bind="profile.affiliation">PKU / Tencent · Beijing, China</p>
+        <ul class="link-row footer-links js-profile-links" id="profile-links" aria-label="Contact and profiles"></ul>
+      </div>
+      <div class="footer-inner">
+        <p>© <span id="year">2026</span> <span data-bind="profile.name">Roc Shi</span> · <span data-bind="footer.tagline">Stay curious, keep writing.</span></p>
+      </div>
     </div>
   </footer>
 
-  <script src="content.js"></script>
-  <script src="app.js" defer></script>
+  <script src="content/site.js"></script>
+  <script src="content/papers.js"></script>
+  <script src="content/open-source.js"></script>
+  <script src="content/notes.js"></script>
+  <script src="assets/js/app.js" defer></script>
 </body>
 </html>

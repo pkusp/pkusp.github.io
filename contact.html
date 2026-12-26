@@ -1,26 +1,26 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>联系 · Roc Shi</title>
-  <meta name="description" content="联系 Roc Shi：邮箱、GitHub 等学术与技术主页。">
+  <title>Contact · Roc Shi</title>
+  <meta name="description" content="Contact Roc Shi: email, GitHub, and other academic and technical profiles.">
   <meta name="author" content="Roc Shi">
   <meta name="theme-color" content="#fbfbf9">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body id="top" data-page="contact">
-  <a class="skip-link" href="#main">跳到主要内容</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html" data-bind="profile.name">Roc Shi</a>
-      <nav class="site-nav" aria-label="主导航">
-        <a class="nav-link" href="index.html">首页</a>
-        <a class="nav-link" href="articles.html">文章</a>
-        <a class="nav-link" href="about.html">关于</a>
-        <a class="nav-link" href="contact.html" aria-current="page">联系</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="articles.html">Articles</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="contact.html" aria-current="page">Contact</a>
       </nav>
     </div>
   </header>
@@ -29,23 +29,26 @@
     <div class="container">
       <header class="section-head section-head--tight">
         <h1 class="section-title" id="page-title">
-          <span data-bind="contact.title">联系</span>
-          <span class="section-title-en" aria-hidden="true">Contact</span>
+          <span data-bind="contact.title">Contact</span>
+          <span class="section-title-en" aria-hidden="true">Get in Touch</span>
         </h1>
       </header>
 
-      <p class="contact-text" data-bind="contact.text">欢迎就研究合作、学术交流或实习与工作机会与我联系，邮件是最快的方式。</p>
-      <ul class="link-row contact-links js-profile-links" id="contact-links" aria-label="联系方式与社交主页"></ul>
+      <p class="contact-text" data-bind="contact.text">I welcome inquiries about research collaborations, academic exchanges, internships, and job opportunities. Email is the fastest way to reach me.</p>
+      <ul class="link-row contact-links js-profile-links" id="contact-links" aria-label="Contact and profiles"></ul>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© <span id="year">2026</span> <span data-bind="profile.name">Roc Shi</span> · <span data-bind="footer.tagline">保持好奇，持续记录。</span></p>
+      <p>© <span id="year">2026</span> <span data-bind="profile.name">Roc Shi</span> · <span data-bind="footer.tagline">Stay curious, keep writing.</span></p>
     </div>
   </footer>
 
-  <script src="content.js"></script>
-  <script src="app.js" defer></script>
+  <script src="content/site.js"></script>
+  <script src="content/papers.js"></script>
+  <script src="content/open-source.js"></script>
+  <script src="content/notes.js"></script>
+  <script src="assets/js/app.js" defer></script>
 </body>
 </html>

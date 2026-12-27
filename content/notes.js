@@ -16,7 +16,7 @@
  *  Notes:
  *    - Local Markdown example: href: "content/files/notes/your-note.md"
  *    - `.md` files open in `article.html` as a rendered reading page.
- *    - `category` defaults to "Note"; the homepage group is Writing.
+ *    - Notes are listed on the articles page only (not in homepage Recent Work).
  *    - `tags` are shown below each entry and become the filter buttons on the
  *      articles page (e.g. "Flow Models", "Multimodal Models", "LLM").
  *      An entry can have several tags; entries without tags fall back to `category`.

@@ -463,6 +463,16 @@ button {
   letter-spacing: -0.005em;
 }
 
+.oss-date {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+
 .oss-meta {
   display: flex;
   flex-wrap: wrap;

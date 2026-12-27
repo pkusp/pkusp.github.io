@@ -427,6 +427,8 @@
 
     var side = el("div", "pub-side");
     side.appendChild(el("span", "pub-venue oss-project", project));
+    var dateText = formatDate(article.date);
+    if (dateText) side.appendChild(el("span", "oss-date", dateText));
     if (highlight) side.appendChild(el("span", "pub-highlight", highlight));
     item.appendChild(side);
 
@@ -496,14 +498,15 @@
     return group;
   }
 
-  /* 自动取数：按 Publications → Open Source → Writing 的优先级补足 limit */
+  /* 首页只展示 Publications 与 Open Source，按该顺序补足 limit（Writing 仅出现在文章页） */
   function pickRecentWork(limit) {
-    var buckets = { paper: [], opensource: [], writing: [] };
+    var buckets = { paper: [], opensource: [] };
     articles.forEach(function (article) {
-      buckets[getEntryKind(article)].push(article);
+      var kind = getEntryKind(article);
+      if (buckets[kind]) buckets[kind].push(article);
     });
     var selected = [];
-    ["paper", "opensource", "writing"].forEach(function (kind) {
+    ["paper", "opensource"].forEach(function (kind) {
       if (selected.length >= limit) return;
       selected = selected.concat(buckets[kind].slice(0, limit - selected.length));
     });
@@ -548,29 +551,20 @@
 
     var papers = [];
     var openSource = [];
-    var writings = [];
     items.forEach(function (article) {
-      var kind = getEntryKind(article);
-      if (kind === "paper") papers.push(article);
-      else if (kind === "opensource") openSource.push(article);
-      else writings.push(article);
+      if (getEntryKind(article) === "paper") papers.push(article);
+      else openSource.push(article);
     });
     var publicationsLabel = safeText(config.publicationsLabel, "Publications");
     var openSourceLabel = safeText(config.openSourceLabel, "Open Source");
-    var writingLabel = safeText(config.writingLabel, "Writing");
 
-    /* 分组顺序固定：Publications → Open Source → Writing */
+    /* 分组顺序固定：Publications → Open Source */
     list.textContent = "";
     if (papers.length) {
       list.appendChild(buildWorkGroup("recent-publications-title", publicationsLabel, "pub-list", papers, buildPaperItem));
     }
     if (openSource.length) {
       list.appendChild(buildWorkGroup("recent-opensource-title", openSourceLabel, "pub-list", openSource, buildOpenSourceItem));
-    }
-    if (writings.length) {
-      list.appendChild(buildWorkGroup("recent-writing-title", writingLabel, "work-list", writings, function (article) {
-        return buildArticleItem(article, { heading: "h4" });
-      }));
     }
     list.hidden = !list.children.length;
 

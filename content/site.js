@@ -48,12 +48,13 @@ window.SITE_CONTENT = {
   /*
    * Homepage Recent Work settings
    * ------------------------------------------------------------
-   * Entries are read from `content/papers.js`, `content/open-source.js`, and
-   * `content/notes.js`, and always rendered in this fixed group order:
-   *   Publications -> Open Source -> Writing
-   * Up to `limit` entries are shown, filling Publications first, then
-   * Open Source, then Writing. Within each group, entries marked
-   * `featured: true` come first, followed by newest `date` first.
+   * Entries are read from `content/papers.js` and `content/open-source.js`,
+   * and always rendered in this fixed group order:
+   *   Publications -> Open Source
+   * Notes in `content/notes.js` are listed on the articles page only.
+   * Up to `limit` entries are shown, filling Publications first and then
+   * Open Source. Within each group, entries marked `featured: true` come
+   * first, followed by newest `date` first.
    */
   recentWork: {
     title: "Recent Work",
@@ -64,7 +65,6 @@ window.SITE_CONTENT = {
     moreUrl: "articles.html", // where the "more" link points
     publicationsLabel: "Publications", // heading of the paper group
     openSourceLabel: "Open Source", // heading of the open-source group
-    writingLabel: "Writing", // heading of the notes / essays group
   },
 
   /* Articles page title and intro */

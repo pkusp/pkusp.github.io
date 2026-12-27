@@ -11,7 +11,8 @@
  *  Optional fields:
  *    repo       repository path, e.g. "vllm-project/vllm"
  *    role       e.g. "Issue author" / "Contributor" / "Maintainer"
- *    highlight  badge under the project, e.g. "Bug Report" / "Merged" / "Author"
+ *    highlight  optional extra badge under the project, e.g. "Merged" / "Author"
+ *               (the entry date is displayed under the project automatically)
  *    summary    one sentence describing the repo or contribution
  *    links      e.g. [{ label: "Issue #65385", url: "..." }, { label: "Repository", url: "..." }]
  *    footnote, tags, format, category, featured
@@ -30,7 +31,6 @@ window.SITE_OPEN_SOURCE = [
     project: "vLLM",
     repo: "vllm-project/vllm",
     role: "Issue author",
-    highlight: "Bug Report",
     summary: "Reported a Triton 3.6 autotune bug in vLLM's GDN prefill path on Hopper: 12 of 27 chunk_scaled_dot_kkt_fwd configs (BK < K, num_warps >= 4) produced wrong, non-deterministic outputs.",
     format: "Link",
     href: "https://github.com/vllm-project/vllm/issues/65385",

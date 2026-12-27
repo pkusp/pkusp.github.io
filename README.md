@@ -2,7 +2,7 @@
 
 一个纯静态、零依赖的学术 / 技术风格个人主页，包含五个页面：
 
-- **首页** `index.html`：精简个人信息、Research Interests 与 Recent Work（Publications / Open Source / Writing）
+- **首页** `index.html`：精简个人信息、Research Interests 与 Recent Work（Publications / Open Source）
 - **文章** `articles.html`：全部内容的分类筛选列表，点击直接在新标签页打开
 - **阅读页** `article.html`：把本地 `.md` 文件渲染成网页（`article.html?file=...`）
 - **关于** `about.html`：研究背景与个人信息
@@ -32,7 +32,7 @@ pkusp.github.io/
 │   ├── site.js                      ← 个人信息、链接、研究方向、首页/关于/联系页文案
 │   ├── papers.js                    ← 论文（Publications）
 │   ├── open-source.js               ← 开源仓库与贡献（Open Source）
-│   ├── notes.js                     ← 笔记 / 文章（Writing）
+│   ├── notes.js                     ← 笔记 / 译文 / 文章（仅在文章页展示）
 │   ├── templates/note.md            ← 新建 Markdown 笔记的模板
 │   ├── files/
 │   │   ├── notes/                   ← 笔记与译文文件
@@ -92,7 +92,7 @@ python3 -m http.server 8000
 
 内容按类型拆到三个文件，各自独立，互不影响。保存后刷新首页和文章页即可自动同步。
 
-### 1. 添加笔记 / 文章（Writing）→ content/notes.js
+### 1. 添加笔记 / 文章 → content/notes.js
 
 1. 复制模板 `content/templates/note.md` 到 `content/files/notes/`，例如 `content/files/notes/my-first-note.md`，用任意文本编辑器写内容（支持标题、段落、列表、引用、代码块、粗体、斜体、链接、分隔线，以及 LaTeX 数学公式：行内 `$...$`、独立块 `$$...$$`，由本地托管的 KaTeX 渲染）。
 2. 打开 `content/notes.js`，在 `window.SITE_NOTES` 列表里加一项：
@@ -109,7 +109,7 @@ python3 -m http.server 8000
 },
 ```
 
-3. 刷新首页（进入 Writing 分组）和文章页。`tags` 会自动生成文章页的筛选按钮（例如 `Flow Models`、`ODE`、`Normalizing Flows`）；没有填写 `tags` 时则用 `category` 生成筛选按钮。
+3. 刷新文章页（笔记只显示在文章页，不进入首页 Recent Work）。`tags` 会自动生成文章页的筛选按钮（例如 `Flow Models`、`ODE`、`Normalizing Flows`）；没有填写 `tags` 时则用 `category` 生成筛选按钮。
 
 ### 2. 添加论文（Publications）→ content/papers.js
 
@@ -169,16 +169,16 @@ python3 -m http.server 8000
 
 ## 三、首页 Recent Work 与排序规则
 
-首页中部展示 Recent Work，固定分为三个分组并按以下顺序渲染：
+首页中部的 Recent Work 只展示论文与开源贡献，固定分为两个分组并按以下顺序渲染：
 
-**Publications → Open Source → Writing**
+**Publications → Open Source**
 
 - **Publications**：来自 `content/papers.js`，学术论文格式
 - **Open Source**：来自 `content/open-source.js`，项目 / 贡献格式
-- **Writing**：来自 `content/notes.js`，文章列表格式
-- 首页最多显示 `recentWork.limit` 条（默认 5 条），按 **Publications → Open Source → Writing** 的优先级补足名额；因此论文始终优先显示在前面。
+- 笔记 / 译文 / 随笔（`content/notes.js`）不进入首页 Recent Work，只显示在文章页 `articles.html`。
+- 首页最多显示 `recentWork.limit` 条（默认 5 条），按 **Publications → Open Source** 的优先级补足名额；因此论文始终优先显示在前面。
 - 每个分组内的排序：`featured: true` 优先，其次 `date` 从新到旧；同日保持填写顺序。
-- 文章页（`articles.html`）汇总三类内容，筛选按钮由每条的 `tags` 自动生成，支持细粒度主题标签（如 `Flow Models`、`ODE`、`Normalizing Flows`、`Multimodal Models`）；一条内容可以有多个标签，点击标签可筛出所有包含该标签的条目。未填写 `tags` 时退回使用 `category`（论文默认 `Paper`，开源默认 `Open Source`，笔记默认 `Note`）。列表排序同样是 `featured` 优先，其次日期从新到旧。
+- 文章页（`articles.html`）汇总论文、开源与笔记三类内容，筛选按钮由每条的 `tags` 自动生成，支持细粒度主题标签（如 `Flow Models`、`ODE`、`Normalizing Flows`、`Multimodal Models`）；一条内容可以有多个标签，点击标签可筛出所有包含该标签的条目。未填写 `tags` 时退回使用 `category`（论文默认 `Paper`，开源默认 `Open Source`，笔记默认 `Note`）。列表排序同样是 `featured` 优先，其次日期从新到旧。
 
 ## 四、字段说明
 
@@ -247,7 +247,7 @@ git push -u origin main
 
 - **Markdown 打开是空白 / 加载失败？** 请通过 `python3 -m http.server` 或 GitHub Pages 访问（`file://` 下无法 fetch `.md`）；并检查 `content/files/notes/` 下的文件名与 `content/notes.js` 中的 `href` 是否完全一致（区分大小写和扩展名）。
 - **数学公式没有渲染？** 公式需用 `$...$`（行内）或 `$$...$$`（独立成行）包裹，不能用反引号写成代码；`article.html` 已引入 `assets/vendor/katex/` 下的 KaTeX，如果公式仍显示为原始 TeX，请检查 `assets/vendor/katex/` 是否完整上传（包括 `fonts/`）。
-- **新加的论文 / 开源没出现在首页？** 检查 `content/papers.js` / `content/open-source.js` 是否保存刷新；首页最多显示 `recentWork.limit` 条，并且优先 Publications → Open Source → Writing。
+- **新加的论文 / 开源没出现在首页？** 检查 `content/papers.js` / `content/open-source.js` 是否保存刷新；首页最多显示 `recentWork.limit` 条，并且优先 Publications → Open Source。笔记只出现在文章页，不会出现在首页。
 - **PDF 打开后无法预览？** 个别移动端浏览器不支持内嵌显示 PDF，会直接下载或交给外部应用打开；可换桌面浏览器查看。
 - **样式没有更新？** 强制刷新浏览器缓存（`Ctrl + Shift + R` / `Cmd + Shift + R`）。
 - **有外部依赖吗？** 没有。字体使用系统字体栈，不加载外部脚本、统计或字体文件。

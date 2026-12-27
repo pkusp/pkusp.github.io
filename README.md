@@ -3,7 +3,7 @@
 一个纯静态、零依赖的学术 / 技术风格个人主页，包含五个页面：
 
 - **首页** `index.html`：精简个人信息、Research Interests 与 Recent Work（Publications / Open Source / Writing）
-- **文章** `articles.html`：全部内容的分类筛选列表，支持 PDF 与 Markdown 弹窗预览
+- **文章** `articles.html`：全部内容的分类筛选列表，点击直接在新标签页打开
 - **阅读页** `article.html`：把本地 `.md` 文件渲染成网页（`article.html?file=...`）
 - **关于** `about.html`：研究背景与个人信息
 - **联系** `contact.html`：邮箱与 GitHub 等主页链接
@@ -15,18 +15,19 @@
 ```text
 pkusp.github.io/
 ├── index.html                       ← 首页
-├── articles.html                    ← 文章页（列表 + 分类筛选 + 预览弹窗）
+├── articles.html                    ← 文章页（列表 + 分类筛选）
 ├── article.html                     ← Markdown 阅读页（?file=...）
 ├── about.html                       ← 关于页
 ├── contact.html                     ← 联系页
 ├── assets/
 │   ├── css/style.css                ← 全部样式
 │   ├── js/
-│   │   ├── app.js                   ← 页面渲染、筛选、弹窗、Recent Work
+│   │   ├── app.js                   ← 页面渲染、筛选、Recent Work
 │   │   └── markdown.js              ← 轻量 Markdown 渲染器（无外部依赖）
-│   └── img/
-│       ├── avatar.svg               ← 头像占位图（可选）
-│       └── favicon.svg              ← 浏览器标签图标
+│   ├── img/
+│   │   ├── avatar.svg               ← 头像占位图（可选）
+│   │   └── favicon.svg              ← 浏览器标签图标
+│   └── vendor/katex/                ← 本地托管的 KaTeX（Markdown 公式渲染，离线可用）
 ├── content/                         ← ★ 日常只需要改这里
 │   ├── site.js                      ← 个人信息、链接、研究方向、首页/关于/联系页文案
 │   ├── papers.js                    ← 论文（Publications）
@@ -34,7 +35,10 @@ pkusp.github.io/
 │   ├── notes.js                     ← 笔记 / 文章（Writing）
 │   ├── templates/note.md            ← 新建 Markdown 笔记的模板
 │   ├── files/
-│   │   ├── notes/flow-matching-notes.md   ← 示例笔记
+│   │   ├── notes/                   ← 笔记与译文文件
+│   │   │   ├── ode-introduction.md
+│   │   │   ├── flow-matching-introduction.md
+│   │   │   └── normalizing-flows-image-modeling.md
 │   │   └── papers/                  ← 论文 PDF / Markdown 放这里
 │   └── examples/add-new-article.html      ← 添加文章的 HTML 示例（可删除）
 ├── README.md
@@ -90,22 +94,22 @@ python3 -m http.server 8000
 
 ### 1. 添加笔记 / 文章（Writing）→ content/notes.js
 
-1. 复制模板 `content/templates/note.md` 到 `content/files/notes/`，例如 `content/files/notes/my-first-note.md`，用任意文本编辑器写内容（支持标题、段落、列表、引用、代码块、粗体、斜体、链接、分隔线）。
+1. 复制模板 `content/templates/note.md` 到 `content/files/notes/`，例如 `content/files/notes/my-first-note.md`，用任意文本编辑器写内容（支持标题、段落、列表、引用、代码块、粗体、斜体、链接、分隔线，以及 LaTeX 数学公式：行内 `$...$`、独立块 `$$...$$`，由本地托管的 KaTeX 渲染）。
 2. 打开 `content/notes.js`，在 `window.SITE_NOTES` 列表里加一项：
 
 ```js
 {
   title: "My First Note",
   date: "2026-03-01",
-  category: "Note", // Note / Essay / Tutorial 等，用于文章页筛选
+  category: "Note", // 显示在阅读页顶部的分类
   summary: "One or two sentences about what this note covers.",
-  tags: ["LLM", "Agents"],
+  tags: ["Flow Models", "Multimodal Models"], // 文章页筛选标签，可填多个
   format: "MD",
   href: "content/files/notes/my-first-note.md",
 },
 ```
 
-3. 刷新首页（进入 Writing 分组）和文章页（可按 `category` 筛选）。
+3. 刷新首页（进入 Writing 分组）和文章页。`tags` 会自动生成文章页的筛选按钮（例如 `Flow Models`、`ODE`、`Normalizing Flows`）；没有填写 `tags` 时则用 `category` 生成筛选按钮。
 
 ### 2. 添加论文（Publications）→ content/papers.js
 
@@ -174,7 +178,7 @@ python3 -m http.server 8000
 - **Writing**：来自 `content/notes.js`，文章列表格式
 - 首页最多显示 `recentWork.limit` 条（默认 5 条），按 **Publications → Open Source → Writing** 的优先级补足名额；因此论文始终优先显示在前面。
 - 每个分组内的排序：`featured: true` 优先，其次 `date` 从新到旧；同日保持填写顺序。
-- 文章页（`articles.html`）汇总三类内容，分类筛选按钮由每条的 `category` 自动生成（论文默认 `Paper`，开源默认 `Open Source`，笔记默认 `Note`）；列表排序同样是 `featured` 优先，其次日期从新到旧。
+- 文章页（`articles.html`）汇总三类内容，筛选按钮由每条的 `tags` 自动生成，支持细粒度主题标签（如 `Flow Models`、`ODE`、`Normalizing Flows`、`Multimodal Models`）；一条内容可以有多个标签，点击标签可筛出所有包含该标签的条目。未填写 `tags` 时退回使用 `category`（论文默认 `Paper`，开源默认 `Open Source`，笔记默认 `Note`）。列表排序同样是 `featured` 优先，其次日期从新到旧。
 
 ## 四、字段说明
 
@@ -182,7 +186,7 @@ python3 -m http.server 8000
 | --- | --- | --- |
 | `title` | 是 | 标题 |
 | `date` | 是 | 日期，如 `"2026-12-20"`；列表按日期从新到旧排列 |
-| `category` | 笔记必填 | 分类，会自动生成文章页筛选按钮；论文默认 `Paper`，开源默认 `Open Source`，笔记默认 `Note` |
+| `category` | 笔记必填 | 内容分类，显示在阅读页顶部；条目没有 `tags` 时作为文章页筛选标签；论文默认 `Paper`，开源默认 `Open Source`，笔记默认 `Note` |
 | `href` | 是 | 站内路径（如 `"content/files/notes/my-note.md"`、`"content/files/papers/paper.pdf"`）或完整网址 `https://...` |
 | `format` | 否 | 格式标签，如 `"PDF"`、`"MD"`、`"HTML"`、`"Link"`；未填时根据 `href` 自动推断 |
 | `summary` | 否 | 列表里展示的摘要 |
@@ -194,19 +198,17 @@ python3 -m http.server 8000
 | `repo` | 否 | 开源仓库路径，标题下方显示，如 `"vllm-project/vllm"` |
 | `role` | 否 | 开源条目中的角色，如 `"Issue author"`、`"Contributor"`、`"Maintainer"` |
 | `links` | 否 | 额外链接，如 `[{ label: "arXiv", url: "..." }, { label: "Code", url: "..." }]`，显示为 `[arXiv] [Code]` |
-| `tags` | 否 | 标签数组，如 `["LLM", "Agent"]` |
+| `tags` | 否 | 标签数组，如 `["Flow Models", "Multimodal Models"]`；显示在文章列表条目下方，并自动生成文章页筛选按钮 |
 | `featured` | 否 | 设为 `true` 时置顶，并显示“Featured”标记 |
-| `preview` | 否 | 是否站内弹窗预览。PDF 与 Markdown 默认 `true`；HTML 与外链默认 `false`。可用 `true` / `false` 强制覆盖 |
 | `kind` | 否 | 一般不用填（文件已经决定分组）；如需强制可写 `"paper"` / `"opensource"` / `"writing"` |
 
 **打开方式**
 
-- PDF：点击后在文章页的弹窗内预览，右上角可下载或在新窗口打开。
-- Markdown（`.md` / `.markdown`）：点击后在弹窗内渲染预览（由 `article.html` 渲染），右上角可下载原始 `.md` 文件或在新窗口打开完整阅读页；直接修改 `.md` 文本并刷新即可更新内容。
-- HTML 或外链：默认在新标签页打开；想让 HTML 也在弹窗内打开，加上 `preview: true`。
-- 按住 `Ctrl` / `Cmd` 点击，或使用鼠标中键，始终走浏览器默认的新标签页行为。
+- PDF：点击直接在新标签页打开（使用浏览器自带的 PDF 阅读器）。
+- Markdown（`.md` / `.markdown`）：点击在新标签页打开 `article.html?file=...` 阅读页，渲染成网页；直接修改 `.md` 文本文件并刷新即可更新内容。
+- HTML 或外链：直接在新标签页打开。
 
-**删除示例**：不需要示例内容时，删除 `content/files/notes/flow-matching-notes.md` 和 `content/notes.js` 中对应条目；如不需要 vLLM 开源示例，删除 `content/open-source.js` 中对应条目；`content/examples/add-new-article.html` 也可直接删除。
+**删除示例**：不需要示例内容时，删除 `content/files/notes/` 下的三篇译文和 `content/notes.js` 中对应条目；如不需要 vLLM 开源示例，删除 `content/open-source.js` 中对应条目；`content/examples/add-new-article.html` 也可直接删除。
 
 ## 五、发布到 GitHub Pages
 
@@ -244,8 +246,9 @@ git push -u origin main
 ## 常见问题
 
 - **Markdown 打开是空白 / 加载失败？** 请通过 `python3 -m http.server` 或 GitHub Pages 访问（`file://` 下无法 fetch `.md`）；并检查 `content/files/notes/` 下的文件名与 `content/notes.js` 中的 `href` 是否完全一致（区分大小写和扩展名）。
+- **数学公式没有渲染？** 公式需用 `$...$`（行内）或 `$$...$$`（独立成行）包裹，不能用反引号写成代码；`article.html` 已引入 `assets/vendor/katex/` 下的 KaTeX，如果公式仍显示为原始 TeX，请检查 `assets/vendor/katex/` 是否完整上传（包括 `fonts/`）。
 - **新加的论文 / 开源没出现在首页？** 检查 `content/papers.js` / `content/open-source.js` 是否保存刷新；首页最多显示 `recentWork.limit` 条，并且优先 Publications → Open Source → Writing。
-- **PDF 在弹窗里没有显示？** 个别移动端浏览器不支持内嵌 PDF，点击弹窗右上角的“New Window”即可直接打开或下载。
+- **PDF 打开后无法预览？** 个别移动端浏览器不支持内嵌显示 PDF，会直接下载或交给外部应用打开；可换桌面浏览器查看。
 - **样式没有更新？** 强制刷新浏览器缓存（`Ctrl + Shift + R` / `Cmd + Shift + R`）。
 - **有外部依赖吗？** 没有。字体使用系统字体栈，不加载外部脚本、统计或字体文件。
 - **想换配色或字体？** 样式变量集中在 `assets/css/style.css` 开头的 `:root` 中，常用的是 `--link`（链接蓝）、`--ink`（正文色）、`--muted`（次要文字）、`--line`（分隔线）和 `--font-serif` / `--font-sans` / `--font-mono`。

@@ -47,7 +47,7 @@
       </ul>
 
       <h2><span class="step">01</span>Put the article file in the right folder</h2>
-      <p>For a Markdown note, copy <code>content/templates/note.md</code> to <code>content/files/notes/my-first-note.md</code> and write your content. Markdown supports headings, paragraphs, lists, quotes, code blocks, bold, italic, and links. Paper PDFs go into <code>content/files/papers/</code>.</p>
+      <p>For a Markdown note, copy <code>content/templates/note.md</code> to <code>content/files/notes/my-first-note.md</code> and write your content. Markdown supports headings, paragraphs, lists, quotes, code blocks, bold, italic, links, and LaTeX math (<code>$...$</code> inline, <code>$$...$$</code> display) rendered with local KaTeX. Paper PDFs go into <code>content/files/papers/</code>.</p>
       <p>If the article is already published elsewhere, you can use its full URL as <code>href</code> instead of a local file.</p>
 
       <h2><span class="step">02</span>Register it in the matching content file</h2>
@@ -61,14 +61,14 @@
   format: "MD",
   href: "content/files/notes/my-first-note.md",
 }</code></pre>
-      <p><code>title</code>, <code>date</code>, <code>category</code>, and <code>href</code> are required for notes; <code>summary</code>, <code>tags</code>, and <code>featured</code> are optional. For papers, add an entry to <code>content/papers.js</code> with <code>authors</code>, <code>venue</code>, <code>highlight</code>, and <code>links</code>; for open-source work, use <code>content/open-source.js</code> with <code>project</code>, <code>repo</code>, and <code>role</code>.</p>
+      <p><code>title</code>, <code>date</code>, <code>category</code>, and <code>href</code> are required for notes; <code>summary</code>, <code>tags</code>, and <code>featured</code> are optional. <code>tags</code> become the filter buttons on the articles page, so an entry can carry several fine-grained topics such as <code>Flow Models</code> or <code>Multimodal Models</code>. For papers, add an entry to <code>content/papers.js</code> with <code>authors</code>, <code>venue</code>, <code>highlight</code>, and <code>links</code>; for open-source work, use <code>content/open-source.js</code> with <code>project</code>, <code>repo</code>, and <code>role</code>.</p>
 
       <h2><span class="step">03</span>Save and refresh</h2>
-      <p>Refresh the homepage and the articles page. The entry appears automatically under the right group and category filter. How each format opens:</p>
+      <p>Refresh the homepage and the articles page. The entry appears automatically under the right group and category filter. Clicking any item opens it in a new tab:</p>
       <ul>
-        <li><strong>PDF</strong>: previews in the in-page modal; download or open in a new window from the modal header;</li>
-        <li><strong>Markdown</strong>: rendered by <code>article.html</code> inside the modal and on its own reading page; the download button keeps the original <code>.md</code> file;</li>
-        <li><strong>HTML or external links</strong>: open in a new tab by default. Add <code>preview: true</code> to preview HTML in the modal, or <code>preview: false</code> to open a PDF directly.</li>
+        <li><strong>PDF</strong>: opens directly in the browser's PDF viewer;</li>
+        <li><strong>Markdown</strong>: opens the rendered reading page <code>article.html?file=...</code>, where you can edit the original <code>.md</code> file anytime and refresh to see changes;</li>
+        <li><strong>HTML or external links</strong>: open directly in a new tab.</li>
       </ul>
 
       <div class="article-callout">

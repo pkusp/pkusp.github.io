@@ -70,7 +70,7 @@ window.SITE_CONTENT = {
   /* Articles page title and intro */
   writing: {
     title: "Articles",
-    intro: "Papers, technical notes, and essays. PDFs and Markdown files can be previewed in the page.",
+    intro: "Papers, technical notes, and essays. Each item opens in a new page.",
     allLabel: "All",
   },
 

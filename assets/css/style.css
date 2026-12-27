@@ -5,9 +5,8 @@
    03. 首页（简介 / Recent Work / 研究方向）
    04. 通用区块与文章列表
    05. 关于我 / 联系 / 页脚
-   06. 文章预览弹窗
-   07. 独立文章页（HTML 格式文章示例）
-   08. 响应式与辅助规则
+   06. 独立文章页（Markdown / HTML 文章）
+   07. 响应式与辅助规则
    ============================================================ */
 
 /* ---------- 01. 变量与基础样式 ---------- */
@@ -62,10 +61,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
-}
-
-body.modal-open {
-  overflow: hidden;
 }
 
 main {
@@ -1065,170 +1060,7 @@ button {
   text-underline-offset: 3px;
 }
 
-/* ---------- 06. 文章预览弹窗 ---------- */
-.modal {
-  --modal-pad: clamp(10px, 3vw, 28px);
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--modal-pad);
-}
-
-.modal-backdrop {
-  position: absolute;
-  inset: 0;
-  background: rgba(18, 23, 28, 0.56);
-  opacity: 0;
-  transition: opacity 0.15s ease;
-}
-
-.modal-dialog {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: min(1040px, 100%);
-  height: min(860px, calc(100vh - 2 * var(--modal-pad)));
-  height: min(860px, calc(100dvh - 2 * var(--modal-pad)));
-  overflow: hidden;
-  border: 1px solid var(--line-strong);
-  border-radius: 10px;
-  background: var(--surface);
-  color: var(--ink);
-  box-shadow: 0 24px 64px -24px rgba(15, 23, 30, 0.45);
-  opacity: 0;
-  outline: none;
-  transform: translateY(8px);
-  transition: opacity 0.15s ease, transform 0.15s ease;
-}
-
-.modal.is-open .modal-backdrop {
-  opacity: 1;
-}
-
-.modal.is-open .modal-dialog {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.modal-header {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 11px 12px 11px 18px;
-  border-bottom: 1px solid var(--line);
-  background: var(--surface);
-}
-
-.modal-heading {
-  min-width: 0;
-}
-
-.modal-kicker {
-  display: block;
-  margin-bottom: 1px;
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.06em;
-  line-height: 1.5;
-  text-transform: uppercase;
-}
-
-.modal-title {
-  margin: 0;
-  overflow: hidden;
-  color: var(--ink);
-  font-family: var(--font-serif);
-  font-size: 1.05rem;
-  font-weight: 600;
-  line-height: 1.4;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.modal-actions {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 6px;
-}
-
-.modal-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 32px;
-  padding: 0 11px;
-  border: 1px solid var(--line-strong);
-  border-radius: 5px;
-  color: var(--ink-soft);
-  font-size: 0.78rem;
-  font-weight: 500;
-  line-height: 1;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-.modal-btn:hover {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: #ffffff;
-  text-decoration: none;
-}
-
-.modal-close {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border: 1px solid var(--line-strong);
-  border-radius: 5px;
-  background: transparent;
-  color: var(--ink-soft);
-  font-size: 1.15rem;
-  line-height: 1;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-.modal-close:hover {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: #ffffff;
-}
-
-.modal-body {
-  flex: 1;
-  min-height: 0;
-  background: #e9ecef;
-}
-
-.modal-body iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  background: #e9ecef;
-}
-
-.modal-note {
-  flex: none;
-  margin: 0;
-  padding: 8px 14px;
-  border-top: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--muted);
-  font-size: 0.72rem;
-  line-height: 1.5;
-  text-align: center;
-}
-
-/* ---------- 07. 独立文章页（HTML 格式文章示例） ---------- */
+/* ---------- 06. 独立文章页（Markdown / HTML 文章） ---------- */
 .article-topbar {
   display: flex;
   align-items: center;
@@ -1262,16 +1094,6 @@ button {
   padding: clamp(30px, 5vw, 54px) 0 64px;
 }
 
-/* 在文章页弹窗中嵌入显示 Markdown 阅读页时，隐藏外层顶栏与底部 */
-.article-page.is-embedded .article-topbar,
-.article-page.is-embedded .article-footer {
-  display: none;
-}
-
-.article-page.is-embedded .article-shell {
-  padding-top: 26px;
-  padding-bottom: 30px;
-}
 
 .article-eyebrow {
   display: flex;
@@ -1408,6 +1230,29 @@ button {
   border-top: 1px solid var(--line);
 }
 
+/* KaTeX math in Markdown articles */
+.article-prose .math-display {
+  margin: 18px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+  text-align: center;
+}
+
+.article-prose .math-inline {
+  white-space: nowrap;
+}
+
+.article-prose .katex {
+  font-size: 1.05em;
+}
+
+.article-prose .katex-display {
+  margin: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
 .article-prose code {
   padding: 0.12em 0.38em;
   border-radius: 3px;
@@ -1489,7 +1334,7 @@ button {
   text-underline-offset: 3px;
 }
 
-/* ---------- 08. 响应式与辅助规则 ---------- */
+/* ---------- 07. 响应式与辅助规则 ---------- */
 @media (max-width: 760px) {
   .about-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1644,48 +1489,6 @@ button {
     align-items: flex-start;
     flex-direction: column;
     gap: 4px;
-  }
-
-  /* 弹窗在手机上铺满全屏 */
-  .modal {
-    padding: 0;
-  }
-
-  .modal-dialog {
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-    border: 0;
-    border-radius: 0;
-  }
-
-  .modal-header {
-    gap: 12px;
-    padding: 10px 10px 10px 14px;
-  }
-
-  .modal-title {
-    font-size: 0.96rem;
-  }
-
-  .modal-actions {
-    gap: 5px;
-  }
-
-  .modal-btn {
-    height: 30px;
-    padding: 0 9px;
-    font-size: 0.75rem;
-  }
-
-  .modal-close {
-    width: 30px;
-    height: 30px;
-  }
-
-  .modal-note {
-    padding: 7px 12px;
-    font-size: 0.68rem;
   }
 
   /* 独立文章页 */

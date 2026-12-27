@@ -255,47 +255,18 @@
     return "Link";
   }
 
-  function isPdfArticle(article) {
-    var href = safeText(article.href).split(/[?#]/)[0];
-    return /\.pdf$/i.test(href) || inferFormat(article).toUpperCase() === "PDF";
-  }
-
-  function isMarkdownArticle(article) {
-    var href = safeText(article.href).split(/[?#]/)[0];
-    return /\.(md|markdown)$/i.test(href) || inferFormat(article).toUpperCase() === "MD";
-  }
-
-  function isLocalMarkdown(article) {
-    var href = safeText(article.href);
-    if (!isMarkdownArticle(article)) return false;
-    return !/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(href);
-  }
-
   /* 本地 Markdown 文件指向独立阅读页 article.html?file=... */
-  function readerUrl(value, embedded) {
+  function readerUrl(value) {
     var clean = safeText(value).split(/[?#]/)[0];
-    return "article.html?file=" + encodeURIComponent(clean) + (embedded ? "&embedded=1" : "");
+    return "article.html?file=" + encodeURIComponent(clean);
   }
 
   function resolveArticleHref(value) {
     var href = safeText(value, "#");
     if (href === "#") return href;
     if (!/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(href) && /\.(md|markdown)(?:[?#].*)?$/i.test(href)) {
-      return readerUrl(href, false);
+      return readerUrl(href);
     }
-    return href;
-  }
-
-  function isPreviewable(article) {
-    if (!safeText(article.href) || safeText(article.href) === "#") return false;
-    if (typeof article.preview === "boolean") return article.preview;
-    return isPdfArticle(article) || isMarkdownArticle(article);
-  }
-
-  function buildPreviewUrl(article) {
-    var href = safeText(article.href);
-    if (isLocalMarkdown(article)) return readerUrl(href, true);
-    if (isPdfArticle(article) && href.indexOf("#") === -1) return href + "#view=FitH";
     return href;
   }
 
@@ -355,10 +326,6 @@
     link.href = href;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    if (typeof options.previewIndex === "number" && isPreviewable(article)) {
-      link.dataset.preview = String(options.previewIndex);
-      link.setAttribute("aria-haspopup", "dialog");
-    }
     heading.appendChild(link);
     heading.appendChild(el("span", "format-badge", format));
     if (article.featured) heading.appendChild(el("span", "article-featured", "Featured"));
@@ -499,11 +466,20 @@
     articleList.textContent = "";
     articleItems = [];
 
-    articles.forEach(function (article, index) {
-      var item = buildArticleItem(article, { heading: "h2", previewIndex: index });
+    articles.forEach(function (article) {
+      var item = buildArticleItem(article, { heading: "h2" });
       articleList.appendChild(item);
-      articleItems.push({ node: item, category: safeText(article.category, "Uncategorized") });
+      articleItems.push({ node: item, topics: getEntryTopics(article) });
     });
+  }
+
+  /* 文章页筛选标签：优先使用 tags，没有 tags 时退回 category */
+  function getEntryTopics(article) {
+    var tags = Array.isArray(article.tags)
+      ? article.tags.map(function (tag) { return safeText(tag); }).filter(Boolean)
+      : [];
+    if (tags.length) return tags;
+    return [safeText(article.category, "Uncategorized")];
   }
 
   function buildWorkGroup(id, label, listClass, items, builder) {
@@ -614,22 +590,27 @@
     }
     filtersContainer.hidden = false;
 
-    var categories = [];
+    var topicCounts = [];
     articles.forEach(function (article) {
-      var category = safeText(article.category, "Uncategorized");
-      if (categories.indexOf(category) === -1) categories.push(category);
+      getEntryTopics(article).forEach(function (topic) {
+        var existing = topicCounts.filter(function (entry) { return entry.label === topic; })[0];
+        if (existing) existing.count += 1;
+        else topicCounts.push({ label: topic, count: 1 });
+      });
     });
+    /* 出现次数多的标签排前面，其次保持文章列表中的出现顺序 */
+    topicCounts.sort(function (a, b) { return b.count - a.count; });
 
     var options = [{
       label: safeText(content.writing && content.writing.allLabel, "All"),
       value: "",
       count: articles.length,
     }];
-    categories.forEach(function (category) {
+    topicCounts.forEach(function (topic) {
       options.push({
-        label: category,
-        value: category,
-        count: articles.filter(function (article) { return safeText(article.category, "Uncategorized") === category; }).length,
+        label: topic.label,
+        value: topic.label,
+        count: topic.count,
       });
     });
 
@@ -658,7 +639,7 @@
 
     var shown = 0;
     articleItems.forEach(function (entry) {
-      var matches = !activeFilter || entry.category === activeFilter;
+      var matches = !activeFilter || entry.topics.indexOf(activeFilter) !== -1;
       entry.node.hidden = !matches;
       if (matches) shown += 1;
     });
@@ -674,124 +655,11 @@
       var emptyText = $("[data-empty-text]", articleEmpty);
       if (emptyText) {
         emptyText.textContent = articles.length
-          ? "No articles in this category yet. Try another one."
+          ? "No articles with this tag yet. Try another one."
           : "Articles are on the way. Stay tuned.";
       }
     }
     if (articleList) articleList.hidden = shown === 0;
-  }
-
-  /* ------------------------------------------------------------
-   * 文章预览弹窗（仅 articles.html）
-   * ---------------------------------------------------------- */
-  var modal = $("#article-modal");
-  var modalDialog = modal ? $(".modal-dialog", modal) : null;
-  var modalFrame = modal ? $("#modal-frame", modal) : null;
-  var modalTitle = modal ? $("#modal-title", modal) : null;
-  var modalKicker = modal ? $("#modal-kicker", modal) : null;
-  var modalDownload = modal ? $("#modal-download", modal) : null;
-  var modalOpen = modal ? $("#modal-open", modal) : null;
-  var modalIsOpen = false;
-  var closeTimer = null;
-  var lastFocused = null;
-
-  function openArticleModal(article) {
-    if (!modal) return;
-    if (closeTimer) {
-      window.clearTimeout(closeTimer);
-      closeTimer = null;
-    }
-    lastFocused = document.activeElement;
-
-    var title = safeText(article.title, "Article preview");
-    var category = safeText(article.category);
-    var format = inferFormat(article);
-    var href = safeText(article.href, "#");
-
-    if (modalTitle) modalTitle.textContent = title;
-    if (modalKicker) {
-      modalKicker.textContent = [category, format + " preview"].filter(Boolean).join(" · ");
-    }
-    if (modalFrame) {
-      modalFrame.title = "Preview: " + title;
-      modalFrame.src = buildPreviewUrl(article);
-    }
-    if (modalDownload) modalDownload.href = href;
-    if (modalOpen) modalOpen.href = resolveArticleHref(href);
-
-    modal.hidden = false;
-    modalIsOpen = true;
-    document.body.classList.add("modal-open");
-
-    window.requestAnimationFrame(function () {
-      modal.classList.add("is-open");
-      if (modalDialog) modalDialog.focus({ preventScroll: true });
-    });
-  }
-
-  function closeArticleModal() {
-    if (!modal || !modalIsOpen) return;
-    modalIsOpen = false;
-    modal.classList.remove("is-open");
-    document.body.classList.remove("modal-open");
-
-    closeTimer = window.setTimeout(function () {
-      modal.hidden = true;
-      if (modalFrame) modalFrame.src = "about:blank";
-      closeTimer = null;
-      if (lastFocused && typeof lastFocused.focus === "function") {
-        lastFocused.focus({ preventScroll: true });
-      }
-      lastFocused = null;
-    }, 170);
-  }
-
-  function initModal() {
-    if (!modal) return;
-
-    if (articleList) {
-      articleList.addEventListener("click", function (event) {
-        var link = event.target.closest ? event.target.closest("a.article-link") : null;
-        if (!link || !modal) return;
-        var previewIndex = link.getAttribute("data-preview");
-        if (previewIndex === null) return;
-        /* 按住修饰键时，保留浏览器默认的新标签页行为 */
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        var article = articles[parseInt(previewIndex, 10)];
-        if (!article) return;
-        event.preventDefault();
-        openArticleModal(article);
-      });
-    }
-
-    modal.addEventListener("click", function (event) {
-      var closer = event.target.closest ? event.target.closest("[data-modal-close]") : null;
-      if (closer) closeArticleModal();
-    });
-
-    modal.addEventListener("keydown", function (event) {
-      if (event.key !== "Tab" || !modalDialog) return;
-      var focusable = $$("a[href], button:not([disabled])", modalDialog).filter(function (node) {
-        return node.getClientRects().length > 0;
-      });
-      if (!focusable.length) return;
-      var first = focusable[0];
-      var last = focusable[focusable.length - 1];
-      if (event.shiftKey && (document.activeElement === first || document.activeElement === modalDialog)) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    });
-
-    document.addEventListener("keydown", function (event) {
-      if ((event.key === "Escape" || event.key === "Esc") && modalIsOpen) {
-        event.preventDefault();
-        closeArticleModal();
-      }
-    });
   }
 
   /* ------------------------------------------------------------
@@ -803,7 +671,6 @@
 
     var params = new URLSearchParams(window.location.search);
     var file = safeText(params.get("file"));
-    if (params.get("embedded") === "1") document.body.classList.add("is-embedded");
 
     var titleEl = $("#article-title");
     var eyebrow = $("#article-eyebrow");
@@ -863,6 +730,9 @@
         if (titleEl) titleEl.textContent = title;
         document.title = title + (siteName ? " · " + siteName : "");
         container.innerHTML = window.SiteMarkdown.render(source);
+        if (typeof window.SiteMarkdown.typeset === "function") {
+          window.SiteMarkdown.typeset(container);
+        }
       })
       .catch(function () {
         showError("Could not load this article. Make sure the Markdown file exists at the path configured in content/notes.js.");
@@ -894,7 +764,6 @@
     renderRecentWork();
     renderArticles();
     renderFilters();
-    initModal();
     initMarkdownReader();
   }
 

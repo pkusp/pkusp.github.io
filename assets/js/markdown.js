@@ -1,8 +1,10 @@
 /**
  * Lightweight Markdown renderer (no external dependencies)
- * Exposes window.SiteMarkdown.render(source) -> HTML string.
+ * Exposes window.SiteMarkdown.render(source) -> HTML string and
+ * window.SiteMarkdown.typeset(container) for KaTeX math.
  * Supports headings, paragraphs, lists, blockquotes, fenced code blocks,
- * inline code, bold, italic, strikethrough, links, and horizontal rules.
+ * inline code, bold, italic, strikethrough, links, horizontal rules,
+ * and inline/display math with `$...$` / `$$...$$` delimiters.
  * Input is HTML-escaped before any markup is generated.
  */
 (function () {
@@ -50,6 +52,9 @@
     html = html.replace(/`([^`]+)`/g, function (match, code) {
       return stash("<code>" + code + "</code>");
     });
+    html = html.replace(/\$([^$\n]+)\$/g, function (match, tex) {
+      return stash('<span class="math-inline">' + tex + "</span>");
+    });
     html = html.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (match, label, url) {
       var cleanUrl = safeUrl(url).replace(/"/g, "&quot;");
       return stash('<a href="' + cleanUrl + '" target="_blank" rel="noopener noreferrer">' + applyEmphasis(label) + "</a>");
@@ -89,6 +94,32 @@
         }
         i++;
         out.push('<pre><code' + (language ? ' class="language-' + escapeHtml(language) + '"' : "") + ">" + escapeHtml(codeLines.join("\n")) + "</code></pre>");
+        continue;
+      }
+
+      /* display math: $$ ... $$ */
+      if (/^\s*\$\$/.test(line)) {
+        var rest = line.replace(/^\s*\$\$/, "");
+        var mathLines = [];
+        var closeAt = rest.indexOf("$$");
+        if (closeAt !== -1) {
+          mathLines.push(rest.slice(0, closeAt));
+          i++;
+        } else {
+          if (rest.trim()) mathLines.push(rest);
+          i++;
+          while (i < lines.length) {
+            var closePos = lines[i].indexOf("$$");
+            if (closePos !== -1) {
+              mathLines.push(lines[i].slice(0, closePos));
+              i++;
+              break;
+            }
+            mathLines.push(lines[i]);
+            i++;
+          }
+        }
+        out.push('<div class="math-display">' + escapeHtml(mathLines.join("\n").trim()) + "</div>");
         continue;
       }
 
@@ -150,6 +181,7 @@
       while (i < lines.length && !isBlank(lines[i]) &&
         !/^\s{0,3}(#{1,6})\s+/.test(lines[i]) &&
         !/^\s{0,3}(```|~~~)/.test(lines[i]) &&
+        !/^\s*\$\$/.test(lines[i]) &&
         !/^\s{0,3}>\s?/.test(lines[i]) &&
         !/^\s{0,3}[-*+]\s+/.test(lines[i]) &&
         !/^\s{0,3}\d+[.)]\s+/.test(lines[i]) &&
@@ -167,7 +199,26 @@
     return out.join("\n");
   }
 
+  /* Replace math placeholders with KaTeX output when KaTeX is loaded */
+  function typesetMath(container) {
+    if (!container || !window.katex || typeof window.katex.render !== "function") return;
+    var nodes = container.querySelectorAll(".math-inline, .math-display");
+    Array.prototype.forEach.call(nodes, function (node) {
+      var tex = node.textContent || "";
+      if (!tex.trim()) return;
+      try {
+        window.katex.render(tex, node, {
+          displayMode: node.classList.contains("math-display"),
+          throwOnError: false,
+        });
+      } catch (error) {
+        /* keep raw TeX visible if rendering fails */
+      }
+    });
+  }
+
   window.SiteMarkdown = {
     render: renderMarkdown,
+    typeset: typesetMath,
   };
 })();

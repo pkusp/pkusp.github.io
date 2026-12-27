@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Articles · Roc Shi</title>
-  <meta name="description" content="Articles and papers by Roc Shi, with in-page PDF preview.">
+  <meta name="description" content="Articles, papers, and notes by Roc Shi.">
   <meta name="author" content="Roc Shi">
   <meta name="theme-color" content="#fbfbf9">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
@@ -35,7 +35,7 @@
           </h1>
           <div class="filters" id="article-filters" role="group" aria-label="Filter articles by category"></div>
         </div>
-        <p class="section-intro" data-bind="writing.intro">Papers, technical notes, and essays. PDFs and Markdown files can be previewed in the page.</p>
+        <p class="section-intro" data-bind="writing.intro">Papers, technical notes, and essays. Each item opens in a new page.</p>
         <p class="sr-only" id="article-count" aria-live="polite"></p>
       </header>
 
@@ -53,28 +53,6 @@
       <a class="back-top" href="#top">Back to top</a>
     </div>
   </footer>
-
-  <!-- Article preview modal -->
-  <div class="modal" id="article-modal" hidden>
-    <div class="modal-backdrop" data-modal-close aria-hidden="true"></div>
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
-      <header class="modal-header">
-        <div class="modal-heading">
-          <span class="modal-kicker" id="modal-kicker">Article Preview</span>
-          <h2 class="modal-title" id="modal-title">Article Title</h2>
-        </div>
-        <div class="modal-actions">
-          <a class="modal-btn" id="modal-download" href="#" download>Download</a>
-          <a class="modal-btn" id="modal-open" href="#" target="_blank" rel="noopener noreferrer">New Window</a>
-          <button class="modal-close" type="button" data-modal-close aria-label="Close preview">&times;</button>
-        </div>
-      </header>
-      <div class="modal-body">
-        <iframe id="modal-frame" title="Article preview" src="about:blank"></iframe>
-      </div>
-      <p class="modal-note">If the preview does not load, open it in a new window using the button above.</p>
-    </div>
-  </div>
 
   <script src="content/site.js"></script>
   <script src="content/papers.js"></script>

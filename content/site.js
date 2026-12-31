@@ -79,8 +79,9 @@ window.SITE_CONTENT = {
   about: {
     title: "About",
     paragraphs: [
-      "I currently work on research and engineering in artificial intelligence, focusing on large language models, agents, and multimodal generation. I hope to produce work that offers both theoretical insight and practical impact.",
-      "I believe good writing comes from clear thinking, and that most problems can find their first clue by writing them down. This site is where I record my research progress, technical notes, and occasional reflections.",
+      "I’m an AI researcher at Tencent, where I work on generating videos of digital humans and creating image ads. I’m particularly interested in how language agents plan a series of images that tell a coherent story.",
+      "Before joining Tencent, I worked at Microsoft Research Asia (MSRA), Alimama, and Baidu Fengchao. I graduated from Peking University.",
+      "Writing helps me think through research problems, so I share my technical notes here alongside my papers and open-source projects.",
     ],
     facts: [
       { label: "Research", value: "Artificial Intelligence: Large Language Models, Agents, Multimodal Generation" },

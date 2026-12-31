@@ -25,6 +25,20 @@
 
 window.SITE_OPEN_SOURCE = [
   {
+    title: "AdMuse Image",
+    date: "2026-12-28",
+    project: "AdMuse",
+    repo: "Tencent/Admuse/admuse-image",
+    summary: "Agent skills for creating coordinated nine-panel ads, e-commerce image sets and layouts for different aspect ratios from a product photo.",
+    tags: ["Open Source", "AdMuse", "Image Generation"],
+    href: "https://github.com/Tencent/Admuse/tree/main/admuse-image",
+    links: [
+      { label: "GitHub", url: "https://github.com/Tencent/Admuse/tree/main/admuse-image" },
+      { label: "Demo Gallery", url: "https://github.com/Tencent/Admuse/tree/main/admuse-image#demo-gallery" },
+      { label: "Technical Report", url: "https://arxiv.org/abs/2612.42008" },
+    ],
+  },
+  {
     title: "GDN Triton/FLA prefill gives wrong, non-deterministic results on Hopper with Triton 3.6",
     date: "2026-11-03",
     category: "Open Source",

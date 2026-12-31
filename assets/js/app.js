@@ -270,19 +270,46 @@
     return href;
   }
 
-  /* 作者行：自己的名字自动加粗（忽略 * † ‡ 等标记） */
+  /* 作者超过 5 位时，只显示本人附近的 3 位，前方用省略号，后方用 et al. */
   function buildAuthorLine(article, className) {
     var authors = Array.isArray(article.authors)
       ? article.authors.map(function (author) { return safeText(author); }).filter(Boolean)
       : [];
     if (!authors.length) return null;
+
     var authorLine = el("p", className);
-    var selfName = safeText(content.profile && content.profile.name).toLowerCase();
-    authors.forEach(function (author, authorIndex) {
-      if (authorIndex > 0) authorLine.appendChild(document.createTextNode(", "));
-      var isSelf = selfName && author.replace(/[*†‡]/g, "").trim().toLowerCase() === selfName;
-      authorLine.appendChild(isSelf ? el("strong", "", author) : document.createTextNode(author));
-    });
+    var profile = content.profile || {};
+    var selfNames = [profile.name, profile.publicationName].map(function (name) {
+      return safeText(name).toLowerCase();
+    }).filter(Boolean);
+    function isSelf(author) {
+      return selfNames.indexOf(author.replace(/[*†‡]/g, "").trim().toLowerCase()) !== -1;
+    }
+
+    var windowSize = 3;
+    var start = 0;
+    var end = authors.length;
+    if (authors.length > 5) {
+      var selfIndex = -1;
+      authors.forEach(function (author, index) {
+        if (selfIndex === -1 && isSelf(author)) selfIndex = index;
+      });
+      end = Math.min(authors.length, windowSize);
+      if (selfIndex !== -1) {
+        start = Math.max(0, Math.min(selfIndex - 1, authors.length - windowSize));
+        end = start + windowSize;
+      }
+    }
+
+    if (start > 0) authorLine.appendChild(document.createTextNode("…, "));
+    for (var i = start; i < end; i++) {
+      if (i > start) authorLine.appendChild(document.createTextNode(", "));
+      authorLine.appendChild(isSelf(authors[i]) ? el("strong", "", authors[i]) : document.createTextNode(authors[i]));
+    }
+    if (end < authors.length) {
+      authorLine.appendChild(document.createTextNode(", "));
+      authorLine.appendChild(el("em", "", "et al."));
+    }
     return authorLine;
   }
 
@@ -334,8 +361,10 @@
     var authorLine = buildAuthorLine(article, "article-authors");
     if (authorLine) body.appendChild(authorLine);
 
-    var venue = safeText(article.venue);
+    var venue = [safeText(article.venue), safeText(article.highlight)].filter(Boolean).join(" · ");
     if (venue) body.appendChild(el("p", "article-venue", venue));
+    var footnote = safeText(article.footnote);
+    if (footnote) body.appendChild(el("p", "pub-footnote", footnote));
 
     var summary = safeText(article.summary);
     if (summary) body.appendChild(el("p", "article-summary", summary));
@@ -377,17 +406,23 @@
     return "writing";
   }
 
-  /* 学术论文条目：左侧发表处与高亮标签，右侧标题 / 作者 / 摘要 / 链接 / 脚注 */
+  /* 论文与技术报告：未指定发表处时，左栏显示日期。 */
   function buildPaperItem(article) {
     var title = safeText(article.title, "Untitled Paper");
     var href = resolveArticleHref(article.href);
-    var venue = safeText(article.venue, safeText(article.category, "Paper"));
+    var venue = safeText(article.venue);
     var highlight = safeText(article.highlight);
 
     var item = el("article", "pub-item");
 
     var side = el("div", "pub-side");
-    side.appendChild(el("span", "pub-venue", venue));
+    if (venue) {
+      side.appendChild(el("span", "pub-venue", venue));
+    } else if (safeText(article.date)) {
+      var date = el("time", "article-date", formatDate(article.date));
+      date.dateTime = safeText(article.date);
+      side.appendChild(date);
+    }
     if (highlight) side.appendChild(el("span", "pub-highlight", highlight));
     item.appendChild(side);
 
@@ -498,21 +533,6 @@
     return group;
   }
 
-  /* 首页只展示 Publications 与 Open Source，按该顺序补足 limit（Writing 仅出现在文章页） */
-  function pickRecentWork(limit) {
-    var buckets = { paper: [], opensource: [] };
-    articles.forEach(function (article) {
-      var kind = getEntryKind(article);
-      if (buckets[kind]) buckets[kind].push(article);
-    });
-    var selected = [];
-    ["paper", "opensource"].forEach(function (kind) {
-      if (selected.length >= limit) return;
-      selected = selected.concat(buckets[kind].slice(0, limit - selected.length));
-    });
-    return selected;
-  }
-
   function renderRecentWork() {
     var list = $("#recent-work-list");
     if (!list) return;
@@ -547,25 +567,29 @@
     var limit = parseInt(config.limit, 10);
     if (!(limit > 0)) limit = 5;
 
-    var items = pickRecentWork(limit);
-
     var papers = [];
+    var reports = [];
     var openSource = [];
-    items.forEach(function (article) {
-      if (getEntryKind(article) === "paper") papers.push(article);
-      else openSource.push(article);
+    articles.forEach(function (article) {
+      var kind = getEntryKind(article);
+      if (kind === "opensource") openSource.push(article);
+      if (kind === "paper") {
+        if (article.category === "Technical Report") reports.push(article);
+        else papers.push(article);
+      }
     });
-    var publicationsLabel = safeText(config.publicationsLabel, "Publications");
-    var openSourceLabel = safeText(config.openSourceLabel, "Open Source");
 
-    /* 分组顺序固定：Publications → Open Source */
+    /* 各组按展示顺序共用首页名额，笔记仅在文章页展示。 */
     list.textContent = "";
-    if (papers.length) {
-      list.appendChild(buildWorkGroup("recent-publications-title", publicationsLabel, "pub-list", papers, buildPaperItem));
+    function appendGroup(id, label, entries, builder) {
+      if (!entries.length || !limit) return;
+      var items = entries.slice(0, limit);
+      list.appendChild(buildWorkGroup(id, label, "pub-list", items, builder));
+      limit -= items.length;
     }
-    if (openSource.length) {
-      list.appendChild(buildWorkGroup("recent-opensource-title", openSourceLabel, "pub-list", openSource, buildOpenSourceItem));
-    }
+    appendGroup("recent-publications-title", safeText(config.publicationsLabel, "Publications"), papers, buildPaperItem);
+    appendGroup("recent-reports-title", safeText(config.reportsLabel, "Technical Reports"), reports, buildPaperItem);
+    appendGroup("recent-opensource-title", safeText(config.openSourceLabel, "Open Source"), openSource, buildOpenSourceItem);
     list.hidden = !list.children.length;
 
     var empty = $("#recent-work-empty");

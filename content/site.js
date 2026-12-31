@@ -21,6 +21,7 @@ window.SITE_CONTENT = {
   /* Homepage: personal info */
   profile: {
     name: "Roc Shi",
+    publicationName: "Peng Shi",
     role: "AI Researcher",
     affiliation: "PKU / Tencent · Beijing, China", // shown in the homepage footer; leave "" to hide
     bio: "Exploring how models understand, reason, and act. This site collects my recent work, papers, and technical notes.",
@@ -50,20 +51,20 @@ window.SITE_CONTENT = {
    * ------------------------------------------------------------
    * Entries are read from `content/papers.js` and `content/open-source.js`,
    * and always rendered in this fixed group order:
-   *   Publications -> Open Source
+   *   Publications -> Technical Reports -> Open Source
    * Notes in `content/notes.js` are listed on the articles page only.
-   * Up to `limit` entries are shown, filling Publications first and then
-   * Open Source. Within each group, entries marked `featured: true` come
-   * first, followed by newest `date` first.
+   * Groups share the limit. Featured entries come first within each group,
+   * followed by the newest entries.
    */
   recentWork: {
     title: "Recent Work",
     label: "", // optional small label next to the title; leave "" to hide
     intro: "", // optional one-line intro under the title; leave "" to hide
-    limit: 5, // max number of entries shown on the homepage
+    limit: 7, // max number of entries shown on the homepage
     moreLabel: "All Articles", // text of the "more" link; leave "" to hide it
     moreUrl: "articles.html", // where the "more" link points
     publicationsLabel: "Publications", // heading of the paper group
+    reportsLabel: "Technical Reports",
     openSourceLabel: "Open Source", // heading of the open-source group
   },
 

@@ -406,27 +406,52 @@
     return "writing";
   }
 
-  /* 论文与技术报告：未指定发表处时，左栏显示日期。 */
+  /* 论文与技术报告：有主图时左图右文，否则保持日期左栏。 */
   function buildPaperItem(article) {
     var title = safeText(article.title, "Untitled Paper");
     var href = resolveArticleHref(article.href);
     var venue = safeText(article.venue);
     var highlight = safeText(article.highlight);
+    var image = safeText(article.image);
+    var dateText = formatDate(article.date);
 
-    var item = el("article", "pub-item");
-
-    var side = el("div", "pub-side");
-    if (venue) {
-      side.appendChild(el("span", "pub-venue", venue));
-    } else if (safeText(article.date)) {
-      var date = el("time", "article-date", formatDate(article.date));
-      date.dateTime = safeText(article.date);
-      side.appendChild(date);
-    }
-    if (highlight) side.appendChild(el("span", "pub-highlight", highlight));
-    item.appendChild(side);
+    var item = el("article", "pub-item" + (image ? " has-figure" : ""));
 
     var body = el("div", "pub-body");
+    if (image) {
+      var figure = el("figure", "pub-figure");
+      var img = el("img");
+      img.src = image;
+      img.alt = safeText(article.imageAlt, title + " — overview figure");
+      img.loading = "lazy";
+      img.decoding = "async";
+      figure.appendChild(img);
+      item.appendChild(figure);
+
+      if (dateText || venue || highlight) {
+        var meta = el("div", "pub-meta");
+        if (dateText) {
+          var metaDate = el("time", "pub-meta-date", dateText);
+          if (safeText(article.date)) metaDate.dateTime = safeText(article.date);
+          meta.appendChild(metaDate);
+        }
+        if (venue) meta.appendChild(el("span", "pub-meta-venue", venue));
+        if (highlight) meta.appendChild(el("span", "pub-highlight", highlight));
+        body.appendChild(meta);
+      }
+    } else {
+      var side = el("div", "pub-side");
+      if (venue) {
+        side.appendChild(el("span", "pub-venue", venue));
+      } else if (dateText) {
+        var date = el("time", "article-date", dateText);
+        if (safeText(article.date)) date.dateTime = safeText(article.date);
+        side.appendChild(date);
+      }
+      if (highlight) side.appendChild(el("span", "pub-highlight", highlight));
+      item.appendChild(side);
+    }
+
     var heading = el("h4", "pub-title");
     var link = el("a", "pub-link", title);
     link.href = href;

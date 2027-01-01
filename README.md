@@ -26,7 +26,8 @@ pkusp.github.io/
 │   │   └── markdown.js              ← 轻量 Markdown 渲染器（无外部依赖）
 │   ├── img/
 │   │   ├── avatar.svg               ← 头像占位图（可选）
-│   │   └── favicon.svg              ← 浏览器标签图标
+│   │   ├── favicon.svg              ← 浏览器标签图标
+│   │   └── papers/                  ← 论文主图（首页 Recent Work 缩略图）
 │   └── vendor/katex/                ← 本地托管的 KaTeX（Markdown 公式渲染，离线可用）
 ├── content/                         ← ★ 日常只需要改这里
 │   ├── site.js                      ← 个人信息、链接、研究方向、首页/关于/联系页文案
@@ -120,6 +121,8 @@ python3 -m http.server 8000
 {
   title: "Your Paper Title",
   date: "2026-06-01",
+  image: "assets/img/papers/your-paper.webp", // 主图：首页左侧缩略图，可省略
+  imageAlt: "Overview of your paper.", // 主图的 alt 文本
   authors: ["Roc Shi", "Coauthor A", "Coauthor B"], // 填完整名单；本人姓名自动加粗，超过 5 人自动省略
   venue: "NeurIPS 2026", // 首页左侧显示的发表处
   highlight: "Oral", // 可选：Oral / Spotlight / Best Paper Award
@@ -136,7 +139,7 @@ python3 -m http.server 8000
 },
 ```
 
-3. 刷新首页：论文会出现在 **Publications** 分组（学术论文格式：左侧发表处与高亮标签，右侧标题、作者、摘要、`[Paper] [arXiv] [Code]` 链接和脚注），同时同步到文章页。
+3. 刷新首页：论文会出现在 **Publications** 分组。填写 `image` 时采用左图右文布局（左侧为 16:10 的主图缩略图，右侧为日期、标题、作者、摘要与 `[Paper] [arXiv] [Code]` 链接）；未填写 `image` 时保持左侧日期、右侧文字的布局。主图建议放在 `assets/img/papers/` 下并压缩为 WebP。同时同步到文章页。
 
 ### 3. 添加开源贡献 / 代码库（Open Source）→ content/open-source.js
 
@@ -189,6 +192,8 @@ python3 -m http.server 8000
 | `href` | 是 | 站内路径（如 `"content/files/notes/my-note.md"`、`"content/files/papers/paper.pdf"`）或完整网址 `https://...` |
 | `format` | 否 | 格式标签，如 `"PDF"`、`"MD"`、`"HTML"`、`"Link"`；未填时根据 `href` 自动推断 |
 | `summary` | 否 | 列表里展示的摘要 |
+| `image` | 否 | 论文主图路径，如 `"assets/img/papers/your-paper.webp"`；填写后在首页以左侧缩略图展示 |
+| `imageAlt` | 否 | 主图的替代文本；未填时默认使用论文标题 |
 | `authors` | 否 | 按顺序填写完整作者列表，如 `["Roc Shi", "Coauthor A"]`；与 `profile.name` 或 `profile.publicationName` 相同的名字自动加粗；超过 5 位作者时只显示本人附近的 3 位（前面用 `…`，后面用 `et al.`） |
 | `venue` | 否 | 论文发表处，如 `"ACL 2026"`、`"arXiv preprint"`，首页以斜体显示在左侧 |
 | `highlight` | 否 | 首页高亮标签：论文如 `"Oral"`、`"Spotlight"`、`"Best Paper Award"`；开源如 `"Bug Report"`、`"Merged"`、`"Maintainer"` |
